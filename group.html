@@ -24,8 +24,12 @@ h1{text-align:center;font-size:30px;margin-bottom:6px}
 .sec h3{font-size:18px;margin:10px 0 8px}
 .card{background:var(--cream);border:2px solid var(--y);border-radius:18px;padding:22px;max-width:420px;margin:30px auto;text-align:center}
 .card input{width:100%;font:inherit;font-size:20px;text-align:center;direction:ltr;color:var(--db);border:2px solid var(--y);border-radius:12px;padding:8px;margin:12px 0}
-.card button{font:inherit;font-size:20px;font-weight:700;color:#fff;background:var(--sky);border:2px solid var(--y);border-radius:14px;padding:8px 26px;cursor:pointer}
-.err{color:#e0301e;font-weight:700;margin-top:8px}
+.card button,.again{font:inherit;font-size:20px;font-weight:700;color:#fff;background:var(--sky);border:2px solid var(--y);border-radius:14px;padding:8px 26px;cursor:pointer}
+.end{background:var(--cream);border:3px solid var(--y);border-radius:26px;padding:26px 32px;max-width:520px;margin:20px auto;text-align:center}
+.end .t{font-size:28px;font-weight:800;margin:6px 0 8px}
+.end .x{font-size:19px;line-height:1.8;margin-bottom:14px}
+@keyframes fl{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.ic{animation:fl 1.6s ease-in-out infinite;display:inline-block}
 footer{background:var(--b);color:#fff;text-align:center;padding:10px;font-size:14px}
 </style>
 </head>
@@ -36,20 +40,29 @@ footer{background:var(--b);color:#fff;text-align:center;padding:10px;font-size:1
 <script>
 var app=document.getElementById('app');
 var K=(new URLSearchParams(location.search).get('k')||'').trim();
+var LOCK_SVG='<svg viewBox="-14 -8 148 128" width="165" height="143" aria-hidden="true"><path d="M60 106C22 77 8 54 8 37 8 21 20 10 35 10c10 0 20 6 25 15 5-9 15-15 25-15 15 0 27 11 27 27 0 17-14 40-52 69z" fill="#ff2d46" stroke="#ffd600" stroke-width="4" stroke-linejoin="round"/><path d="M28 34c0-8 6-13 13-13" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".75"/><path d="M118 6l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#ffd600"/><path d="M-4 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#05abff"/></svg>';
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function link(f,t,k){return '<a class="btn" href="'+encodeURI(f)+'?k='+encodeURIComponent(k)+'">'+esc(t)+'</a>'}
-function askCode(err){
-  app.innerHTML='<div class="card"><h1 style="font-size:24px">أدخل كود المجموعة</h1><input id="c" placeholder="code" autocomplete="off"><br><button onclick="go()">دخول</button>'+(err?'<div class="err">'+err+'</div>':'')+'</div>';
+function askCode(){
+  app.innerHTML='<div class="card"><h1 style="font-size:24px">أدخل كود المجموعة</h1><input id="c" placeholder="code" autocomplete="off"><br><button onclick="go()">دخول</button></div>';
+}
+function ended(){
+  app.innerHTML='<div class="end"><div class="ic">'+LOCK_SVG+'</div><div class="t">هذا الرابط انتهت مدته</div><div class="x">لمزيد من المعلومات تواصل مع المعلمة ناهد.</div><button class="again" onclick="askCode()">عندي كود آخر</button></div>';
 }
 function go(){var v=document.getElementById('c').value.trim();if(v)location.search='?k='+encodeURIComponent(v)}
 fetch('groups_codes.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(c){
   if(!K){askCode();return}
   var cat=c.catalog||{};
   if(K===c.teacher){
+    var h='<h1>صفحة المعلمة</h1><div class="sub">الكورسات والمجموعات</div>';
+    var used={};
+    (c.courses||[]).forEach(function(co){
+      h+='<div class="sec"><h2>'+esc(co.name)+'</h2><div class="grid">'+co.files.map(function(f){used[f]=1;return link(f,cat[f]||f,K)}).join('')+'</div></div>';
+    });
+    var rest=Object.keys(cat).filter(function(f){return !used[f]});
+    if(rest.length)h+='<div class="sec"><h2>ملفات بدون كورس</h2><div class="grid">'+rest.map(function(f){return link(f,cat[f],K)}).join('')+'</div></div>';
     var secs={},order=[];
     (c.groups||[]).forEach(function(g){if(!secs[g.section]){secs[g.section]=[];order.push(g.section)}secs[g.section].push(g)});
-    var h='<h1>صفحة المعلمة</h1><div class="sub">كل المجموعات وكل المواد</div>';
-    h+='<div class="sec"><h2>كل المواد</h2><div class="grid">'+Object.keys(cat).map(function(f){return link(f,cat[f],K)}).join('')+'</div></div>';
     order.forEach(function(s){
       h+='<div class="sec"><h2>'+esc(s)+'</h2>';
       secs[s].forEach(function(g){
@@ -60,8 +73,11 @@ fetch('groups_codes.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ret
     app.innerHTML=h;return;
   }
   var g=(c.groups||[]).filter(function(x){return x.code===K})[0];
-  if(!g){askCode('الكود غير صحيح');return}
-  app.innerHTML='<h1>'+esc(g.group)+'</h1><div class="sub">اختر ما تريد أن تفتحه</div><div class="grid">'+g.files.map(function(f){return link(f,cat[f]||f,K)}).join('')+'</div>';
+  if(!g){ended();return}
+  var newf=g.new||[];
+  app.innerHTML='<h1>'+esc(g.group)+'</h1><div class="sub">اختر ما تريد أن تفتحه</div><div class="grid">'+g.files.map(function(f){
+    var t=esc(cat[f]||f)+(newf.indexOf(f)>-1?' ✨ جديد':'');
+    return '<a class="btn" href="'+encodeURI(f)+'?k='+encodeURIComponent(K)+'">'+t+'</a>'}).join('')+'</div>';
 }).catch(function(){app.innerHTML='<div class="card">تعذّر التحميل، حاول مرة أخرى</div>'});
 </script>
 </body>
