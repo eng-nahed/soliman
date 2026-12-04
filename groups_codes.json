@@ -1,11 +1,13 @@
 {
 "teacher": "13579",
 "base": "https://eng-nahed.github.io/soliman/",
-"catalog": {"test.html": "صفحة اختبار"},
+"catalog": {"test.html": "صفحة اختبار", "mental-add.html": "الجمع الذهني"},
 "courses": [
+{"name": "الحساب الذهني", "files": ["mental-add.html"]},
 {"name": "تجربة", "files": ["test.html"]}
 ],
 "groups": [
+{"section": "فكرة", "group": "فكرة", "code": "fikra-4817", "files": ["mental-add.html"], "new": ["mental-add.html"], "link": "https://eng-nahed.github.io/soliman/group.html?k=fikra-4817"},
 {"section": "تجربة", "group": "مجموعة تجريبية", "code": "test-5521", "files": ["test.html"], "new": ["test.html"], "link": "https://eng-nahed.github.io/soliman/group.html?k=test-5521"}
 ],
 "results": {
