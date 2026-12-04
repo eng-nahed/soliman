@@ -39,8 +39,13 @@
   /* إرسال النتائج إلى نماذج Google (المجموعة تُحسب تلقائياً من الرابط: «معلمة» لرابط المعلمة).
      الاستعمال داخل أي ملف: lockSend('games', {name, game, lesson, result}) أو
      lockSend('students', {name, booklet, mark, details}) وتعيد Promise. */
+  var sentNow = {};
   window.lockSend = function (kind, d) {
-    return ledger.then(function (c) {
+    /* منع التكرار: نفس الطالب ونفس الامتحان/اللعبة ونفس النتيجة يُرسل مرة واحدة فقط (حتى لو ضغط 20 مرة أو أعاد فتح الصفحة) */
+    var key = 'lks:' + file + ':' + kind + ':' + JSON.stringify(d);
+    if (sentNow[key]) return sentNow[key];
+    try { if (localStorage.getItem(key)) return (sentNow[key] = Promise.resolve()); } catch (e) {}
+    sentNow[key] = ledger.then(function (c) {
       var f = (c.results || {})[kind];
       if (!f) throw new Error('no results config');
       var grp = 'بدون مجموعة';
@@ -52,7 +57,10 @@
         if (key !== 'group' && d[key] != null) body.append('entry.' + f.fields[key], String(d[key]));
       });
       return fetch(f.url, { method: 'POST', mode: 'no-cors', body: body });
-    });
+    }).then(function () {
+      try { localStorage.setItem(key, '1'); } catch (e) {}
+    }, function (e) { delete sentNow[key]; throw e; });
+    return sentNow[key];
   };
 
   ledger
