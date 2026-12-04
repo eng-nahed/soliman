@@ -33,8 +33,29 @@
 
   var k = new URLSearchParams(location.search).get('k') || '';
 
-  fetch(root + 'groups_codes.json?t=' + Date.now(), { cache: 'no-store' })
-    .then(function (r) { return r.json(); })
+  var ledger = fetch(root + 'groups_codes.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { return r.json(); });
+
+  /* إرسال النتائج إلى نماذج Google (المجموعة تُحسب تلقائياً من الرابط: «معلمة» لرابط المعلمة).
+     الاستعمال داخل أي ملف: lockSend('games', {name, game, lesson, result}) أو
+     lockSend('students', {name, booklet, mark, details}) وتعيد Promise. */
+  window.lockSend = function (kind, d) {
+    return ledger.then(function (c) {
+      var f = (c.results || {})[kind];
+      if (!f) throw new Error('no results config');
+      var grp = 'بدون مجموعة';
+      if (k && k === c.teacher) grp = 'معلمة';
+      else (c.groups || []).forEach(function (g) { if (g.code === k) grp = g.group; });
+      var body = new URLSearchParams();
+      body.append('entry.' + f.fields.group, grp);
+      Object.keys(f.fields).forEach(function (key) {
+        if (key !== 'group' && d[key] != null) body.append('entry.' + f.fields[key], String(d[key]));
+      });
+      return fetch(f.url, { method: 'POST', mode: 'no-cors', body: body });
+    });
+  };
+
+  ledger
     .then(function (c) {
       var ok = k && (k === c.teacher || (c.groups || []).some(function (g) {
         return g.code === k && (g.files || []).indexOf(file) > -1;

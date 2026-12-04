@@ -1,10 +1,33 @@
 {
 "teacher": "13579",
 "base": "https://eng-nahed.github.io/soliman/",
-"catalog": {
-"test.html": "صفحة اختبار"
-},
+"catalog": {"test.html": "صفحة اختبار"},
+"courses": [
+{"name": "تجربة", "files": ["test.html"]}
+],
 "groups": [
-{"section":"تجربة","group":"مجموعة تجريبية","code":"test-5521","files":["test.html"],"link":"https://eng-nahed.github.io/soliman/group.html?k=test-5521"}
-]
+{"section": "تجربة", "group": "مجموعة تجريبية", "code": "test-5521", "files": ["test.html"], "new": ["test.html"], "link": "https://eng-nahed.github.io/soliman/group.html?k=test-5521"}
+],
+"results": {
+ "games": {
+  "url": "https://docs.google.com/forms/d/e/1FAIpQLSe-eUQfOA7eCcB5cQcg1UN2HAY5dF_p3DayERoYH3gX0nmQlw/formResponse",
+  "fields": {
+   "group": "1329444737",
+   "name": "1521278882",
+   "game": "828981582",
+   "lesson": "1319830480",
+   "result": "484587159"
+  }
+ },
+ "students": {
+  "url": "https://docs.google.com/forms/d/e/1FAIpQLSdJMNLZu92BqWod1lVXH1CZ4Q7uzmUR0bcekPHryiS6jHoGHg/formResponse",
+  "fields": {
+   "group": "206955620",
+   "name": "1438481559",
+   "booklet": "768649546",
+   "mark": "2146572304",
+   "details": "1508321569"
+  }
+ }
+}
 }
