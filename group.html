@@ -29,6 +29,10 @@ h1{text-align:center;font-size:30px;margin-bottom:6px}
 .end .x{font-size:19px;line-height:1.8;margin-bottom:14px}
 @keyframes fl{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
 .ic{animation:fl 1.6s ease-in-out infinite;display:inline-block}
+.lk{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--y);border-radius:12px;padding:6px 10px;margin:6px 0;flex-wrap:wrap}
+.lk b{font-size:17px;min-width:150px}
+.lk input{flex:1;min-width:200px;font:inherit;font-size:14px;direction:ltr;color:var(--db);border:0;background:transparent}
+.lk button{font:inherit;font-size:16px;font-weight:800;color:#fff;background:var(--o);border:2px solid var(--y);border-radius:10px;padding:3px 16px;cursor:pointer}
 footer{background:var(--b);color:#fff;text-align:center;padding:10px;font-size:14px}
 </style>
 </head>
@@ -41,6 +45,8 @@ footer{background:var(--b);color:#fff;text-align:center;padding:10px;font-size:1
 var app=document.getElementById('app');
 var K=(new URLSearchParams(location.search).get('k')||'').trim();
 var LOCK_SVG='<svg viewBox="-14 -8 148 128" width="165" height="143" aria-hidden="true"><path d="M60 106C22 77 8 54 8 37 8 21 20 10 35 10c10 0 20 6 25 15 5-9 15-15 25-15 15 0 27 11 27 27 0 17-14 40-52 69z" fill="#ff2d46" stroke="#ffd600" stroke-width="4" stroke-linejoin="round"/><path d="M28 34c0-8 6-13 13-13" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".75"/><path d="M118 6l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#ffd600"/><path d="M-4 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#05abff"/></svg>';
+function cp(b){var i=b.parentNode.querySelector('input');i.select();try{navigator.clipboard.writeText(i.value)}catch(e){document.execCommand('copy')}b.textContent='تم ✔';setTimeout(function(){b.textContent='نسخ'},1500)}
+function row(n,u){return '<div class="lk"><b>'+esc(n)+'</b><input readonly value="'+esc(u)+'"><button onclick="cp(this)">نسخ</button></div>'}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function link(f,t,k){return '<a class="btn" href="'+encodeURI(f)+'?k='+encodeURIComponent(k)+'">'+esc(t)+'</a>'}
 function askCode(){
@@ -55,6 +61,10 @@ fetch('groups_codes.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ret
   var cat=c.catalog||{};
   if(K===c.teacher){
     var h='<h1>صفحة المعلمة</h1><div class="sub">الكورسات والمجموعات</div>';
+    var base=(c.base||location.href.replace(/[^\/]*$/,''));
+    h+='<div class="sec"><h2>روابط المجموعات (للإرسال للطلاب)</h2>'+(c.groups||[]).map(function(g){return row(g.group,base+'group.html?k='+encodeURIComponent(g.code))}).join('')+'</div>';
+    h+='<div class="sec"><h2>رابط المعلمة (صفحتي)</h2>'+row('صفحة المعلمة',base+'group.html?k='+encodeURIComponent(c.teacher))+'</div>';
+    h+='<div class="sec"><h2>روابط الألعاب لي (للتجربة)</h2>'+Object.keys(cat).map(function(f){return row(cat[f],base+encodeURI(f)+'?k='+encodeURIComponent(c.teacher))}).join('')+'</div>';
     var used={};
     (c.courses||[]).forEach(function(co){
       h+='<div class="sec"><h2>'+esc(co.name)+'</h2><div class="grid">'+co.files.map(function(f){used[f]=1;return link(f,cat[f]||f,K)}).join('')+'</div></div>';
