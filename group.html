@@ -29,10 +29,12 @@ h1{text-align:center;font-size:30px;margin-bottom:6px}
 .end .x{font-size:19px;line-height:1.8;margin-bottom:14px}
 @keyframes fl{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
 .ic{animation:fl 1.6s ease-in-out infinite;display:inline-block}
-.lk{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--y);border-radius:12px;padding:6px 10px;margin:6px 0;flex-wrap:wrap}
-.lk b{font-size:17px;min-width:150px}
-.lk input{flex:1;min-width:200px;font:inherit;font-size:14px;direction:ltr;color:var(--db);border:0;background:transparent}
+.lk{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--y);border-radius:12px;padding:6px 10px;margin:0;flex-wrap:wrap}
+.lk b{font-size:17px;flex:1;min-width:150px}
 .lk button{font:inherit;font-size:16px;font-weight:800;color:#fff;background:var(--o);border:2px solid var(--y);border-radius:10px;padding:3px 16px;cursor:pointer}
+.lk button.dl{background:var(--sky)}
+.pw{display:inline-block;direction:ltr;background:#fff;border:2px solid var(--y);border-radius:10px;padding:2px 12px;font-size:17px}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:10px}
 footer{background:var(--b);color:#fff;text-align:center;padding:10px;font-size:14px}
 </style>
 </head>
@@ -45,10 +47,22 @@ footer{background:var(--b);color:#fff;text-align:center;padding:10px;font-size:1
 var app=document.getElementById('app');
 var K=(new URLSearchParams(location.search).get('k')||'').trim();
 var LOCK_SVG='<svg viewBox="-14 -8 148 128" width="165" height="143" aria-hidden="true"><path d="M60 106C22 77 8 54 8 37 8 21 20 10 35 10c10 0 20 6 25 15 5-9 15-15 25-15 15 0 27 11 27 27 0 17-14 40-52 69z" fill="#ff2d46" stroke="#ffd600" stroke-width="4" stroke-linejoin="round"/><path d="M28 34c0-8 6-13 13-13" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".75"/><path d="M118 6l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#ffd600"/><path d="M-4 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#05abff"/></svg>';
-function cp(b){var i=b.parentNode.querySelector('input');i.select();try{navigator.clipboard.writeText(i.value)}catch(e){document.execCommand('copy')}b.textContent='تم ✔';setTimeout(function(){b.textContent='نسخ'},1500)}
-function row(n,u){return '<div class="lk"><b>'+esc(n)+'</b><input readonly value="'+esc(u)+'"><button onclick="cp(this)">نسخ</button></div>'}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function link(f,t,k){return '<a class="btn" href="'+encodeURI(f)+'?k='+encodeURIComponent(k)+'">'+esc(t)+'</a>'}
+function cp(b){
+  var u=b.getAttribute('data-u'),t=b.getAttribute('data-t')||'نسخ الرابط';
+  function ok(){b.textContent='تم ✔';setTimeout(function(){b.textContent=t},1500)}
+  function old(){var a=document.createElement('textarea');a.value=u;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a);ok()}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(ok,old)}else{old()}
+}
+function dl(b){
+  var f=b.getAttribute('data-f');b.textContent='جارٍ التنزيل…';
+  fetch(f+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.blob()}).then(function(bl){
+    var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=f;document.body.appendChild(a);a.click();document.body.removeChild(a);
+    b.textContent='تم ✔';setTimeout(function(){b.textContent='تنزيل HTML'},1500)
+  }).catch(function(){b.textContent='تعذّر، أعد المحاولة';setTimeout(function(){b.textContent='تنزيل HTML'},2000)})
+}
+function cpBtn(u,t){return '<button data-u="'+esc(u)+'" data-t="'+esc(t)+'" onclick="cp(this)">'+esc(t)+'</button>'}
+function fileRow(name,f,u){return '<div class="lk"><b>'+esc(name)+'</b>'+cpBtn(u,'نسخ الرابط')+'<button class="dl" data-f="'+esc(f)+'" onclick="dl(this)">تنزيل HTML</button></div>'}
 function askCode(){
   app.innerHTML='<div class="card"><h1 style="font-size:24px">أدخل كود المجموعة</h1><input id="c" placeholder="code" autocomplete="off"><br><button onclick="go()">دخول</button></div>';
 }
@@ -59,26 +73,21 @@ function go(){var v=document.getElementById('c').value.trim();if(v)location.sear
 fetch('groups_codes.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(c){
   if(!K){askCode();return}
   var cat=c.catalog||{};
+  var base=(c.base||location.href.replace(/[^\/]*$/,''));
+  function fl(f,k){return base+encodeURI(f)+'?k='+encodeURIComponent(k)}
   if(K===c.teacher){
-    var h='<h1>صفحة المعلمة</h1><div class="sub">الكورسات والمجموعات</div>';
-    var base=(c.base||location.href.replace(/[^\/]*$/,''));
-    h+='<div class="sec"><h2>روابط المجموعات (للإرسال للطلاب)</h2>'+(c.groups||[]).map(function(g){return row(g.group,base+'group.html?k='+encodeURIComponent(g.code))}).join('')+'</div>';
-    h+='<div class="sec"><h2>رابط المعلمة (صفحتي)</h2>'+row('صفحة المعلمة',base+'group.html?k='+encodeURIComponent(c.teacher))+'</div>';
-    h+='<div class="sec"><h2>روابط الألعاب لي (للتجربة)</h2>'+Object.keys(cat).map(function(f){return row(cat[f],base+encodeURI(f)+'?k='+encodeURIComponent(c.teacher))}).join('')+'</div>';
+    var h='<h1>صفحة المعلمة</h1><div class="sub">كورساتي ومجموعاتي</div>';
     var used={};
     (c.courses||[]).forEach(function(co){
-      h+='<div class="sec"><h2>'+esc(co.name)+'</h2><div class="grid">'+co.files.map(function(f){used[f]=1;return link(f,cat[f]||f,K)}).join('')+'</div></div>';
+      h+='<div class="sec"><h2>'+esc(co.name)+'</h2><div class="list">'+co.files.map(function(f){used[f]=1;return fileRow(cat[f]||f,f,fl(f,c.teacher))}).join('')+'</div></div>';
     });
     var rest=Object.keys(cat).filter(function(f){return !used[f]});
-    if(rest.length)h+='<div class="sec"><h2>ملفات بدون كورس</h2><div class="grid">'+rest.map(function(f){return link(f,cat[f],K)}).join('')+'</div></div>';
-    var secs={},order=[];
-    (c.groups||[]).forEach(function(g){if(!secs[g.section]){secs[g.section]=[];order.push(g.section)}secs[g.section].push(g)});
-    order.forEach(function(s){
-      h+='<div class="sec"><h2>'+esc(s)+'</h2>';
-      secs[s].forEach(function(g){
-        h+='<h3>'+esc(g.group)+'</h3><div class="grid">'+g.files.map(function(f){return link(f,cat[f]||f,g.code)}).join('')+'</div>';
-      });
-      h+='</div>';
+    if(rest.length)h+='<div class="sec"><h2>ملفات بدون كورس</h2><div class="list">'+rest.map(function(f){return fileRow(cat[f],f,fl(f,c.teacher))}).join('')+'</div></div>';
+    (c.groups||[]).forEach(function(g){
+      h+='<div class="sec"><h2>'+esc(g.section)+' — '+esc(g.group)+'</h2>'
+        +'<div class="list" style="margin-bottom:10px"><div class="lk"><b>كلمة المرور: <span class="pw">'+esc(g.code)+'</span></b>'+cpBtn(g.code,'نسخ الكلمة')+'</div>'
+        +'<div class="lk"><b>رابط المجموعة كاملة</b>'+cpBtn(base+'group.html?k='+encodeURIComponent(g.code),'نسخ الرابط')+'</div></div>'
+        +'<div class="list">'+g.files.map(function(f){return fileRow(cat[f]||f,f,fl(f,g.code))}).join('')+'</div></div>';
     });
     app.innerHTML=h;return;
   }

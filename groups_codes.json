@@ -1,17 +1,15 @@
 {
 "teacher": "13579",
 "base": "https://eng-nahed.github.io/soliman/",
-"teacher_links": {"mental-add.html": "https://eng-nahed.github.io/soliman/mental-add.html?k=13579", "table-5-games-1.html": "https://eng-nahed.github.io/soliman/table-5-games-1.html?k=13579", "test.html": "https://eng-nahed.github.io/soliman/test.html?k=13579"},
-"catalog": {"test.html": "صفحة اختبار", "mental-add.html": "الجمع الذهني", "table-5-games-1.html": "ألعاب جدول ضرب الخمسة"},
+"teacher_links": {"mental-add.html": "https://eng-nahed.github.io/soliman/mental-add.html?k=13579", "table-5-games-1.html": "https://eng-nahed.github.io/soliman/table-5-games-1.html?k=13579"},
+"catalog": {"mental-add.html": "الجمع الذهني", "table-5-games-1.html": "ألعاب جدول ضرب الخمسة"},
 "courses": [
 {"name": "الحساب الذهني", "files": ["mental-add.html"]},
-{"name": "جداول الضرب", "files": ["table-5-games-1.html"]},
-{"name": "تجربة", "files": ["test.html"]}
+{"name": "كورس جداول الضرب", "files": ["table-5-games-1.html"]}
 ],
 "groups": [
 {"section": "فكرة", "group": "فكرة", "code": "fikra-4817", "files": ["mental-add.html"], "new": ["mental-add.html"], "link": "https://eng-nahed.github.io/soliman/group.html?k=fikra-4817"},
-{"section": "ليفانت", "group": "ليفانت", "code": "lev-3926", "files": ["table-5-games-1.html"], "new": ["table-5-games-1.html"], "link": "https://eng-nahed.github.io/soliman/group.html?k=lev-3926"},
-{"section": "تجربة", "group": "مجموعة تجريبية", "code": "test-5521", "files": ["test.html"], "new": ["test.html"], "link": "https://eng-nahed.github.io/soliman/group.html?k=test-5521"}
+{"section": "ليفانت", "group": "ليفانت ضرب", "code": "lev-3926", "files": ["table-5-games-1.html"], "new": ["table-5-games-1.html"], "link": "https://eng-nahed.github.io/soliman/group.html?k=lev-3926"}
 ],
 "results": {
  "games": {
