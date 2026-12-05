@@ -33,6 +33,7 @@ h1{text-align:center;font-size:30px;margin-bottom:6px}
 .lk b{font-size:17px;flex:1;min-width:150px}
 .lk button{font:inherit;font-size:16px;font-weight:800;color:#fff;background:var(--o);border:2px solid var(--y);border-radius:10px;padding:3px 16px;cursor:pointer}
 .lk button.dl{background:var(--sky)}
+.fn{display:block;direction:ltr;text-align:right;font-size:14px;font-weight:400;color:var(--db);opacity:.85}
 .pw{display:inline-block;direction:ltr;background:#fff;border:2px solid var(--y);border-radius:10px;padding:2px 12px;font-size:17px}
 .list{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:10px}
 footer{background:var(--b);color:#fff;text-align:center;padding:10px;font-size:14px}
@@ -62,7 +63,7 @@ function dl(b){
   }).catch(function(){b.textContent='تعذّر، أعد المحاولة';setTimeout(function(){b.textContent='تنزيل HTML'},2000)})
 }
 function cpBtn(u,t){return '<button data-u="'+esc(u)+'" data-t="'+esc(t)+'" onclick="cp(this)">'+esc(t)+'</button>'}
-function fileRow(name,f,u){return '<div class="lk"><b>'+esc(name)+'</b>'+cpBtn(u,'نسخ الرابط')+'<button class="dl" data-f="'+esc(f)+'" onclick="dl(this)">تنزيل HTML</button></div>'}
+function fileRow(name,f,u){return '<div class="lk"><b>'+esc(name)+'<span class="fn">'+esc(f)+'</span></b>'+cpBtn(u,'نسخ الرابط')+'<button class="dl" data-f="'+esc(f)+'" onclick="dl(this)">تنزيل HTML</button></div>'}
 function askCode(){
   app.innerHTML='<div class="card"><h1 style="font-size:24px">أدخل كود المجموعة</h1><input id="c" placeholder="code" autocomplete="off"><br><button onclick="go()">دخول</button></div>';
 }
