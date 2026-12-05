@@ -64,7 +64,11 @@
    "langs": [
     "he"
    ],
-   "link": "https://eng-nahed.github.io/soliman/group.html?k=sasnew-6254"
+   "link": "https://eng-nahed.github.io/soliman/group.html?k=sasnew-6254",
+   "axes": [
+    1,
+    2
+   ]
   }
  ],
  "results": {
