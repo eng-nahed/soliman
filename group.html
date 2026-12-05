@@ -76,6 +76,13 @@ fetch('groups_codes.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ret
   var cat=c.catalog||{};
   var base=(c.base||location.href.replace(/[^\/]*$/,''));
   function fl(f,k){return base+encodeURI(f)+'?k='+encodeURIComponent(k)}
+  /* سطر المحاور المقفولة لكل مجموعة (يظهر فقط للملفات التي لها قائمة محاور في الدفتر: lessons) */
+  function closedLine(g,f){
+    var L=(c.lessons||{})[f];if(!L)return '';
+    var open=(g.axes||[]).map(Number),cl=[];
+    L.forEach(function(n,i){if(open.indexOf(i+1)<0)cl.push(n)});
+    return '<div class="lk" style="grid-column:1/-1;background:var(--cream)"><b style="font-size:15px">'+(cl.length?'🔒 مقفول: '+esc(cl.join('، ')):'✅ كل المحاور مفتوحة')+'</b></div>';
+  }
   if(K===c.teacher){
     var h='<h1>صفحة المعلمة</h1><div class="sub">كورساتي ومجموعاتي</div>';
     var used={};
@@ -88,7 +95,7 @@ fetch('groups_codes.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ret
       h+='<div class="sec"><h2>'+esc(g.section)+' — '+esc(g.group)+'</h2>'
         +'<div class="list" style="margin-bottom:10px"><div class="lk"><b>كلمة المرور: <span class="pw">'+esc(g.code)+'</span></b>'+cpBtn(g.code,'نسخ الكلمة')+'</div>'
         +'<div class="lk"><b>رابط المجموعة كاملة</b>'+cpBtn(base+'group.html?k='+encodeURIComponent(g.code),'نسخ الرابط')+'</div></div>'
-        +'<div class="list">'+g.files.map(function(f){return fileRow(cat[f]||f,f,fl(f,g.code))}).join('')+'</div></div>';
+        +'<div class="list">'+g.files.map(function(f){return fileRow(cat[f]||f,f,fl(f,g.code))+closedLine(g,f)}).join('')+'</div></div>';
     });
     app.innerHTML=h;return;
   }
