@@ -1,36 +1,92 @@
 {
-"teacher": "13579",
-"base": "https://eng-nahed.github.io/soliman/",
-"teacher_links": {"mental-add.html": "https://eng-nahed.github.io/soliman/mental-add.html?k=13579", "table-5-games-1.html": "https://eng-nahed.github.io/soliman/table-5-games-1.html?k=13579"},
-"catalog": {"mental-add.html": "الجمع الذهني", "table-5-games-1.html": "ألعاب جدول ضرب الخمسة"},
-"courses": [
-{"name": "الحساب الذهني", "files": ["mental-add.html"]},
-{"name": "كورس جداول الضرب", "files": ["table-5-games-1.html"]}
-],
-"groups": [
-{"section": "فكرة", "group": "فكرة", "code": "fikra-4817", "files": ["mental-add.html"], "new": ["mental-add.html"], "link": "https://eng-nahed.github.io/soliman/group.html?k=fikra-4817"},
-{"section": "ليفانت", "group": "ليفانت ضرب", "code": "lev-3926", "files": ["table-5-games-1.html"], "new": ["table-5-games-1.html"], "link": "https://eng-nahed.github.io/soliman/group.html?k=lev-3926"}
-],
-"results": {
- "games": {
-  "url": "https://docs.google.com/forms/d/e/1FAIpQLSe-eUQfOA7eCcB5cQcg1UN2HAY5dF_p3DayERoYH3gX0nmQlw/formResponse",
-  "fields": {
-   "group": "1329444737",
-   "name": "1521278882",
-   "game": "828981582",
-   "lesson": "1319830480",
-   "result": "484587159"
-  }
+ "teacher": "13579",
+ "base": "https://eng-nahed.github.io/soliman/",
+ "teacher_links": {
+  "mental-add.html": "https://eng-nahed.github.io/soliman/mental-add.html?k=13579",
+  "table-5-games-1.html": "https://eng-nahed.github.io/soliman/table-5-games-1.html?k=13579",
+  "kanz-darb.html": "https://eng-nahed.github.io/soliman/kanz-darb.html?k=13579"
  },
- "students": {
-  "url": "https://docs.google.com/forms/d/e/1FAIpQLSdJMNLZu92BqWod1lVXH1CZ4Q7uzmUR0bcekPHryiS6jHoGHg/formResponse",
-  "fields": {
-   "group": "206955620",
-   "name": "1438481559",
-   "booklet": "768649546",
-   "mark": "2146572304",
-   "details": "1508321569"
+ "catalog": {
+  "mental-add.html": "الجمع الذهني",
+  "table-5-games-1.html": "ألعاب جدول ضرب الخمسة",
+  "kanz-darb.html": "كنز جداول الضرب"
+ },
+ "courses": [
+  {
+   "name": "الحساب الذهني",
+   "files": [
+    "mental-add.html"
+   ]
+  },
+  {
+   "name": "كورس جداول الضرب",
+   "files": [
+    "table-5-games-1.html",
+    "kanz-darb.html"
+   ]
+  }
+ ],
+ "groups": [
+  {
+   "section": "فكرة",
+   "group": "فكرة",
+   "code": "fikra-4817",
+   "files": [
+    "mental-add.html"
+   ],
+   "new": [
+    "mental-add.html"
+   ],
+   "link": "https://eng-nahed.github.io/soliman/group.html?k=fikra-4817"
+  },
+  {
+   "section": "ليفانت",
+   "group": "ليفانت ضرب",
+   "code": "lev-3926",
+   "files": [
+    "table-5-games-1.html"
+   ],
+   "new": [
+    "table-5-games-1.html"
+   ],
+   "link": "https://eng-nahed.github.io/soliman/group.html?k=lev-3926"
+  },
+  {
+   "section": "ساسيتال",
+   "group": "ضرب جديد",
+   "code": "sasnew-6254",
+   "files": [
+    "kanz-darb.html"
+   ],
+   "new": [
+    "kanz-darb.html"
+   ],
+   "langs": [
+    "he"
+   ],
+   "link": "https://eng-nahed.github.io/soliman/group.html?k=sasnew-6254"
+  }
+ ],
+ "results": {
+  "games": {
+   "url": "https://docs.google.com/forms/d/e/1FAIpQLSe-eUQfOA7eCcB5cQcg1UN2HAY5dF_p3DayERoYH3gX0nmQlw/formResponse",
+   "fields": {
+    "group": "1329444737",
+    "name": "1521278882",
+    "game": "828981582",
+    "lesson": "1319830480",
+    "result": "484587159"
+   }
+  },
+  "students": {
+   "url": "https://docs.google.com/forms/d/e/1FAIpQLSdJMNLZu92BqWod1lVXH1CZ4Q7uzmUR0bcekPHryiS6jHoGHg/formResponse",
+   "fields": {
+    "group": "206955620",
+    "name": "1438481559",
+    "booklet": "768649546",
+    "mark": "2146572304",
+    "details": "1508321569"
+   }
   }
  }
-}
 }
