@@ -4,12 +4,14 @@
  "teacher_links": {
   "mental-add.html": "https://eng-nahed.github.io/soliman/mental-add.html?k=13579",
   "table-5-games-1.html": "https://eng-nahed.github.io/soliman/table-5-games-1.html?k=13579",
-  "kanz-darb.html": "https://eng-nahed.github.io/soliman/kanz-darb.html?k=13579"
+  "kanz-darb.html": "https://eng-nahed.github.io/soliman/kanz-darb.html?k=13579",
+  "table-2-games-1.html": "https://eng-nahed.github.io/soliman/table-2-games-1.html?k=13579"
  },
  "catalog": {
   "mental-add.html": "الجمع الذهني",
   "table-5-games-1.html": "ألعاب جدول ضرب الخمسة",
-  "kanz-darb.html": "كنز جداول الضرب"
+  "kanz-darb.html": "كنز جداول الضرب",
+  "table-2-games-1.html": "ألعاب جدول ضرب 2"
  },
  "courses": [
   {
@@ -21,6 +23,7 @@
   {
    "name": "كورس جداول الضرب",
    "files": [
+    "table-2-games-1.html",
     "table-5-games-1.html",
     "kanz-darb.html"
    ]
@@ -44,10 +47,12 @@
    "group": "ليفانت ضرب",
    "code": "lev-3926",
    "files": [
-    "table-5-games-1.html"
+    "table-5-games-1.html",
+    "table-2-games-1.html"
    ],
    "new": [
-    "table-5-games-1.html"
+    "table-5-games-1.html",
+    "table-2-games-1.html"
    ],
    "link": "https://eng-nahed.github.io/soliman/group.html?k=lev-3926"
   },
