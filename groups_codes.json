@@ -48,11 +48,21 @@
    "code": "lev-3926",
    "files": [
     "table-5-games-1.html",
-    "table-2-games-1.html"
+    "table-2-games-1.html",
+    "kanz-darb.html"
    ],
    "new": [
     "table-5-games-1.html",
-    "table-2-games-1.html"
+    "table-2-games-1.html",
+    "kanz-darb.html"
+   ],
+   "axes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "link": "https://eng-nahed.github.io/soliman/group.html?k=lev-3926"
   },
@@ -66,14 +76,15 @@
    "new": [
     "kanz-darb.html"
    ],
-   "langs": [
-    "he"
-   ],
-   "link": "https://eng-nahed.github.io/soliman/group.html?k=sasnew-6254",
    "axes": [
     1,
-    2
-   ]
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "link": "https://eng-nahed.github.io/soliman/group.html?k=sasnew-6254"
   }
  ],
  "results": {
