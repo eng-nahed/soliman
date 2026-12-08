@@ -8,7 +8,8 @@
   "table-2-games-1.html": "https://eng-nahed.github.io/soliman/table-2-games-1.html?k=13579",
   "kanz-vida-darb.html": "https://eng-nahed.github.io/soliman/kanz-vida-darb.html?k=13579",
   "vida11-game.html": "https://eng-nahed.github.io/soliman/vida11-game.html?k=13579",
-  "vida1plus-game.html": "https://eng-nahed.github.io/soliman/vida1plus-game.html?k=13579"
+  "vida1plus-game.html": "https://eng-nahed.github.io/soliman/vida1plus-game.html?k=13579",
+  "table-4-games-1.html": "https://eng-nahed.github.io/soliman/table-4-games-1.html?k=13579"
  },
  "catalog": {
   "mental-add.html": "الجمع الذهني",
@@ -17,7 +18,8 @@
   "table-2-games-1.html": "ألعاب جدول ضرب 2",
   "kanz-vida-darb.html": "كنز فيدا ضرب",
   "vida11-game.html": "ألعاب فيدا 11",
-  "vida1plus-game.html": "فيدا 1+ جيم"
+  "vida1plus-game.html": "فيدا 1+ جيم",
+  "table-4-games-1.html": "ألعاب جدول ضرب 4"
  },
  "courses": [
   {
@@ -30,6 +32,7 @@
    "name": "كورس جداول الضرب",
    "files": [
     "table-2-games-1.html",
+    "table-4-games-1.html",
     "table-5-games-1.html",
     "kanz-darb.html"
    ]
@@ -62,11 +65,13 @@
    "code": "lev-3926",
    "files": [
     "table-5-games-1.html",
-    "table-2-games-1.html"
+    "table-2-games-1.html",
+    "table-4-games-1.html"
    ],
    "new": [
     "table-5-games-1.html",
-    "table-2-games-1.html"
+    "table-2-games-1.html",
+    "table-4-games-1.html"
    ],
    "link": "https://eng-nahed.github.io/soliman/group.html?k=lev-3926"
   },
@@ -75,10 +80,12 @@
    "group": "ضرب جديد",
    "code": "sasnew-6254",
    "files": [
-    "kanz-darb.html"
+    "kanz-darb.html",
+    "table-4-games-1.html"
    ],
    "new": [
-    "kanz-darb.html"
+    "kanz-darb.html",
+    "table-4-games-1.html"
    ],
    "langs": [
     "he"
