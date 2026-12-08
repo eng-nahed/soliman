@@ -583,7 +583,7 @@ div.hero.cov.cov .cvme{order:6;margin:20px 0 0!important}
 .kz-slot.ok .kz-chip{background:#18A957;border-color:#18A957}.kz-slot.no .kz-chip{background:#E53935;border-color:#E53935}
 .kz-eqrow{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;direction:ltr;font-weight:800;font-size:26px;color:#076FEC;margin:6px 0}
 </style><style id="kz-games-css">/* ===== جيم مان (من مهارة game-man) ===== */
-#stick{--u:clamp(6px,min(1.1vw,1.4vh),14px);position:fixed;left:calc(var(--u)*2);bottom:calc(var(--gbBot,0px) + var(--u)*.3);width:calc(var(--u)*17);z-index:36;pointer-events:none;transform:translateY(130%);transition:transform .38s cubic-bezier(.2,1.4,.4,1)}
+#stick{--u:clamp(3px,min(1.1vw,1.4vh),14px);position:fixed;left:calc(var(--u)*2);bottom:calc(var(--gbBot,0px) + var(--u)*.3);width:calc(var(--u)*17);z-index:36;pointer-events:none;transform:translateY(130%);transition:transform .38s cubic-bezier(.2,1.4,.4,1)}
 #stick.on{transform:none}
 #ssvg{width:100%;display:block;overflow:visible;filter:drop-shadow(0 0 calc(var(--u)*.12) #fff) drop-shadow(0 0 calc(var(--u)*.12) #fff) drop-shadow(0 0 calc(var(--u)*.12) #fff) drop-shadow(0 0 calc(var(--u)*.12) #fff) drop-shadow(0 0 calc(var(--u)*.12) #fff)}
 #stail{transform-origin:118px 92px;animation:sw 1.1s ease-in-out infinite}
@@ -1323,6 +1323,7 @@ body.dfs .kz-pin,body.dfs .kz-bar,body.dfs .kz-side,body.dfs .kz-rail{display:no
 .pt-leaf.go{transition:transform var(--ptd,.85s) cubic-bezier(.45,.05,.3,1);box-shadow:0 4px 22px rgba(5,63,173,.28)}.pt-shade{position:fixed;pointer-events:none;opacity:0;animation:ptsh2 .85s ease forwards}@keyframes ptsh2{0%{opacity:0}50%{opacity:1}100%{opacity:0}}.pt-f::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(5,63,173,.16));opacity:0;animation:ptfa .6s ease forwards}@keyframes ptfa{0%{opacity:0}100%{opacity:1}}
 #kz-pres .gb-top,#kz-pres .gb-bot,.kz-vwrap.vfull .gb-top,.kz-vwrap.vfull .gb-bot{position:relative}
 #kz-pres.rec .gb-logo{display:none}
+@media (max-aspect-ratio:1/1){#stick{width:calc(var(--u)*34)}#sbubble{left:calc(var(--u)*23);bottom:calc(var(--u)*33);font-size:calc(var(--u)*5.2)}body.gm-fin #stick{width:calc(var(--u)*46);left:calc(50% - var(--u)*23)}body.gm-fin #sbubble{font-size:calc(var(--u)*6.4)}}
 </style>
 <script>
 const VIDEO_SRCS=[],VIDEO_POSTERS=[];
