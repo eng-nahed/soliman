@@ -5,13 +5,15 @@
   "mental-add.html": "https://eng-nahed.github.io/soliman/mental-add.html?k=13579",
   "table-5-games-1.html": "https://eng-nahed.github.io/soliman/table-5-games-1.html?k=13579",
   "kanz-darb.html": "https://eng-nahed.github.io/soliman/kanz-darb.html?k=13579",
-  "table-2-games-1.html": "https://eng-nahed.github.io/soliman/table-2-games-1.html?k=13579"
+  "table-2-games-1.html": "https://eng-nahed.github.io/soliman/table-2-games-1.html?k=13579",
+  "kanz-vida-darb.html": "https://eng-nahed.github.io/soliman/kanz-vida-darb.html?k=13579"
  },
  "catalog": {
   "mental-add.html": "الجمع الذهني",
   "table-5-games-1.html": "ألعاب جدول ضرب الخمسة",
   "kanz-darb.html": "كنز جداول الضرب",
-  "table-2-games-1.html": "ألعاب جدول ضرب 2"
+  "table-2-games-1.html": "ألعاب جدول ضرب 2",
+  "kanz-vida-darb.html": "كنز فيدا ضرب"
  },
  "courses": [
   {
@@ -26,6 +28,12 @@
     "table-2-games-1.html",
     "table-5-games-1.html",
     "kanz-darb.html"
+   ]
+  },
+  {
+   "name": "كورس الفيدا ضرب",
+   "files": [
+    "kanz-vida-darb.html"
    ]
   }
  ],
@@ -48,21 +56,11 @@
    "code": "lev-3926",
    "files": [
     "table-5-games-1.html",
-    "table-2-games-1.html",
-    "kanz-darb.html"
+    "table-2-games-1.html"
    ],
    "new": [
     "table-5-games-1.html",
-    "table-2-games-1.html",
-    "kanz-darb.html"
-   ],
-   "axes": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6
+    "table-2-games-1.html"
    ],
    "link": "https://eng-nahed.github.io/soliman/group.html?k=lev-3926"
   },
@@ -76,15 +74,30 @@
    "new": [
     "kanz-darb.html"
    ],
+   "langs": [
+    "he"
+   ],
+   "link": "https://eng-nahed.github.io/soliman/group.html?k=sasnew-6254",
    "axes": [
     1,
-    2,
-    3,
-    4,
-    5,
-    6
+    2
+   ]
+  },
+  {
+   "section": "ساسيتال",
+   "group": "ساسيتال فيدا",
+   "code": "sasvida-5738",
+   "files": [
+    "kanz-vida-darb.html"
    ],
-   "link": "https://eng-nahed.github.io/soliman/group.html?k=sasnew-6254"
+   "new": [
+    "kanz-vida-darb.html"
+   ],
+   "link": "https://eng-nahed.github.io/soliman/group.html?k=sasvida-5738",
+   "axes": [
+    1,
+    2
+   ]
   }
  ],
  "results": {
@@ -124,6 +137,10 @@
    "جدول 12",
    "ضرب رقم بعدة منازل",
    "ضرب رقمين بعدة منازل"
+  ],
+  "kanz-vida-darb.html": [
+   "الضرب في 11",
+   "ضرب عددين آحادهما 1"
   ]
  }
 }
