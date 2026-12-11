@@ -3692,7 +3692,10 @@ const whereHTML=()=>{const l=AXES[cur[0]].ls[0],i=cur[0];return `<button type="b
 function platHTML(){
  return `<div class="kz-bar noprint"><button type="button" id="mbtn">☰ ${T('الدروس','Dersler','Lessons','שיעורים','Lektionen','Lessen')}</button><div class="kz-where" id="wbar">${whereHTML()}</div>${LGD()}</div><div class="kz-plat${(st.hide||WSM())?' kz-hide':''}" id="plat"><aside class="kz-side noprint" id="side">${sideHTML()}</aside><button type="button" class="kz-rail noprint" id="sshow"><b>☰</b>${T('إظهار الدروس','Dersleri göster','Show the lessons','הצג את השיעורים','Lektionen anzeigen','Lessen tonen')}</button><main class="kz-main${TEACHER?'':' kz-notags'}" id="main">${mainHTML()}</main></div>`}
 function chip(){const c=document.getElementById('namechip');if(!c)return;c.innerHTML=st.name?`الاسم: <b>${st.name.replace(/</g,'&lt;')}</b> <button type="button" id="chname">تغيير</button>`:''}
-function render(){
+/* ورقة العمل تفتح الدرس مباشرة بلا غلاف (قرارها 2026-12-11) */
+const WSAUTO=()=>!!WSP&&!TEACHER&&!!GRP&&!!st.name&&!document.getElementById('nameov');
+function wsEnter(){const b=document.querySelector('[data-ls="'+WSP.i+',0"]');if(b)b.click();const sd=document.getElementById('side');if(sd)sd.classList.remove('open');document.body.classList.remove('wsp');askFS()}
+function render(){if(view==='cover'&&WSAUTO()){view='plat';setTimeout(wsEnter,0)}
  const app=document.getElementById('app');
  document.body.classList.toggle('inplat',view==='plat');document.body.classList.toggle('wsm',WSM());document.body.classList.toggle('tch',!!TEACHER&&!INREC);
  if(view==='cover'){app.className='wrap';app.innerHTML=coverHTML()}
@@ -3706,7 +3709,7 @@ function askName(force){
  const o=document.createElement('div');o.id='nameov';let step2=false;
  o.innerHTML=`<div class="nb"><h2>أهلاً بك 🌟</h2><p>اكتب اسمك لنبدأ</p><input id="nmin" type="text" autocomplete="off" placeholder="الاسم"><div class="er" id="nmer"></div><button type="button" id="nmgo">ابدأ</button></div>`;
  document.body.appendChild(o);const i=o.querySelector('#nmin');if(st.name)i.value=st.name;
- const fin=()=>{o.remove();if(view==='plat')render();else chip();if(view==='plat'){document.getElementById('side').innerHTML=sideHTML();chip()}};
+ const fin=()=>{o.remove();if(view==='plat'||WSAUTO())render();else chip();if(view==='plat'){document.getElementById('side').innerHTML=sideHTML();chip()}};
  const go=()=>{const v=i.value.trim();
   if(!step2&&(v===KZ_LOCK.secret||v===KZ_LOCK.alt)){step2=true;TEACHER=true;st.tm=1;TOK=false;i.value='';i.placeholder='الاسم';o.querySelector('#nmer').textContent='';setTimeout(()=>i.focus(),30);return}
   if(v.length<2){o.querySelector('#nmer').textContent='اكتب اسمك من فضلك';return}
@@ -3738,7 +3741,8 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='lkin')tryUnlock()});
 if(!allowedLangs().includes(LANG)){LANG='ar';st.lang='ar'}
-trStart();render();askName();if(new URLSearchParams(location.search).get('k'))urlCode();else refreshGrp();
+if(WSP&&!TEACHER&&!st.revoked){document.body.classList.add('wsp');setTimeout(()=>document.body.classList.remove('wsp'),5000)}
+trStart();render();askName(!!WSP);if(new URLSearchParams(location.search).get('k'))urlCode();else refreshGrp();
 </script>
 <div id="stick"><div id="sbubble"></div>
 <svg viewBox="0 0 200 250" id="ssvg" fill="none" stroke="#053FAD" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
@@ -4660,7 +4664,7 @@ document.addEventListener('click',e=>{if(!e.target||e.target.id!=='wscp')return;
 .wsbox input:focus,.wsbox select:focus{outline:none;border-color:#FF7E1C}
 #wscp,#wsdl{background:#FF7E1C;color:#fff;border:2px solid #FFD600;border-radius:14px;padding:10px 26px;font:inherit;font-weight:800;cursor:pointer;margin-top:4px}
 .wsbt{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}#wsdl{background:#05ABFF}#wsmsg{color:#18A957;font-weight:800;min-height:1.4em;margin-top:6px}.wsbox .wsn{font-size:.9em;color:#FF7E1C;margin-top:8px}
-body.wsm #mbtn,body.wsm .kz-side,body.wsm .kz-rail,body.wsm .wbk.wl,body.wsm .kz-sdh{display:none!important}
+body.wsp #app.wrap{visibility:hidden}body.wsm #mbtn,body.wsm .kz-side,body.wsm .kz-rail,body.wsm .wbk.wl,body.wsm .kz-sdh{display:none!important}
 </style>
 <style>
 body.p4 [data-act=shw]{background:#18A957}
