@@ -3648,7 +3648,7 @@ function urlCode(){let k=null;try{k=new URLSearchParams(location.search).get('k'
  if(!k||TEACHER||!/^https?:/.test(location.protocol))return;
  if(String(k).trim()===KZ_LOCK.secret){TEACHER=true;st.tm=1;save();fixLang();if(view==='plat')afterGate();else if(view==='cover')render();return}/* رابط المعلمة */
  fetch(KZ_LOCK.url+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{const g=(d.groups||[]).find(x=>String(x.code)===String(k).trim());
-  if(g){GRP=mkGrp(g);st.grp=GRP;st.revoked=false}else{GRP=null;delete st.grp;st.revoked=true}
+  if(g){GRP=mkGrp(g);st.grp=GRP;st.revoked=false}else{GRP=null;delete st.grp;st.revoked=true;document.body.classList.remove('wsp')}
   save();fixLang();if(view==='plat')afterGate();else if(view==='cover')render()}).catch(()=>{})}
 function refreshGrp(){if(TEACHER||!GRP||window.WS_FIX||!/^https?:/.test(location.protocol))return;
  fetch(KZ_LOCK.url+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{const g=(d.groups||[]).find(x=>String(x.code)===GRP.code);
@@ -3694,8 +3694,8 @@ function platHTML(){
 function chip(){const c=document.getElementById('namechip');if(!c)return;c.innerHTML=st.name?`الاسم: <b>${st.name.replace(/</g,'&lt;')}</b> <button type="button" id="chname">تغيير</button>`:''}
 /* ورقة العمل تفتح الدرس مباشرة بلا غلاف (قرارها 2026-12-11) */
 const WSAUTO=()=>!!WSP&&!TEACHER&&!!GRP&&!!st.name&&!document.getElementById('nameov');
-function wsEnter(){const b=document.querySelector('[data-ls="'+WSP.i+',0"]');if(b)b.click();const sd=document.getElementById('side');if(sd)sd.classList.remove('open');document.body.classList.remove('wsp');askFS()}
-function render(){if(view==='cover'&&WSAUTO()){view='plat';setTimeout(wsEnter,0)}
+function wsEnter(){const sd=document.getElementById('side');if(sd)sd.classList.remove('open');try{afterMain()}catch(e){}window.scrollTo(0,0);document.body.classList.remove('wsp');askFS()}
+function render(){if(view==='cover'&&WSAUTO()){/* بلا قلب صفحة: الدرس يُفتح مباشرة على أول بوابة */view='plat';cur=[WSP.i,0];SELD=true;EX={qs:null,done:false};QS={};OPEN.add(WSP.i);tab=0;setTimeout(wsEnter,0)}
  const app=document.getElementById('app');
  document.body.classList.toggle('inplat',view==='plat');document.body.classList.toggle('wsm',WSM());document.body.classList.toggle('tch',!!TEACHER&&!INREC);
  if(view==='cover'){app.className='wrap';app.innerHTML=coverHTML()}
