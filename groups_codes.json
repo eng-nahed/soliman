@@ -57,6 +57,12 @@
    "new": [
     "mental-add.html"
    ],
+   "langs": [
+    "tr",
+    "en",
+    "de",
+    "nl"
+   ],
    "link": "https://eng-nahed.github.io/soliman/group.html?k=fikra-4817"
   },
   {
@@ -66,14 +72,26 @@
    "files": [
     "table-5-games-1.html",
     "table-2-games-1.html",
-    "table-4-games-1.html"
+    "table-4-games-1.html",
+    "kanz-darb.html"
    ],
    "new": [
     "table-5-games-1.html",
     "table-2-games-1.html",
-    "table-4-games-1.html"
+    "table-4-games-1.html",
+    "kanz-darb.html"
    ],
-   "link": "https://eng-nahed.github.io/soliman/group.html?k=lev-3926"
+   "langs": [
+    "tr",
+    "en",
+    "de",
+    "nl"
+   ],
+   "link": "https://eng-nahed.github.io/soliman/group.html?k=lev-3926",
+   "axes": [
+    1,
+    2
+   ]
   },
   {
    "section": "ساسيتال",
@@ -88,7 +106,11 @@
     "table-4-games-1.html"
    ],
    "langs": [
-    "he"
+    "tr",
+    "en",
+    "he",
+    "de",
+    "nl"
    ],
    "link": "https://eng-nahed.github.io/soliman/group.html?k=sasnew-6254",
    "axes": [
@@ -109,6 +131,13 @@
     "kanz-vida-darb.html",
     "vida11-game.html",
     "vida1plus-game.html"
+   ],
+   "langs": [
+    "tr",
+    "en",
+    "he",
+    "de",
+    "nl"
    ],
    "link": "https://eng-nahed.github.io/soliman/group.html?k=sasvida-5738",
    "axes": [
