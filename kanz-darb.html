@@ -4149,7 +4149,7 @@ function auto(el){if(!el||!document.body.contains(el))return;var q=QS[el.dataset
  var k=JSON.stringify(v);if(el.__last===k)return;el.__last=k;
  el.dataset.att=String((+el.dataset.att||0)+1);b.click();el.querySelectorAll('[data-act=shw]').forEach(function(x){x.classList.toggle('lk',!(+el.dataset.att>=2||el.querySelector('.kz-msg.ok')))})}
 var T={};function sched(el){clearTimeout(T[el.dataset.q]);T[el.dataset.q]=setTimeout(function(){auto(el)},150)}
-new MutationObserver(function(ms){if(RST||!mk())return;var seen=new Set();ms.forEach(function(m){if(m.type!=='childList')return;var n=m.target.closest&&m.target.closest('.kz-q');if(n&&!seen.has(n)&&(m.addedNodes.length)){seen.add(n);sched(n)}})}).observe(document.getElementById('main')||document.body,{childList:true,subtree:true});
+new MutationObserver(function(ms){if(RST||!mk())return;var seen=new Set();ms.forEach(function(m){if(m.type!=='childList')return;var n=m.target.closest&&m.target.closest('.kz-q');if(n&&!seen.has(n)&&(m.addedNodes.length)){seen.add(n);sched(n)}})}).observe(document.body,{childList:true,subtree:true});
 document.addEventListener('click',function(e){var t=e.target;
  var sh=t.closest&&t.closest('[data-act=shw]');
  if(sh&&mk()){var el=sh.closest('.kz-q');if(el&&!(+el.dataset.att>=2)&&!el.querySelector('.kz-msg.ok')){e.stopImmediatePropagation();e.preventDefault();try{stickSay('think','happy','جرّب مرتين أولاً',2600)}catch(_){}return}}
