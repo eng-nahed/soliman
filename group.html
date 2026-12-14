@@ -102,9 +102,17 @@ fetch('groups_codes.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ret
   var g=(c.groups||[]).filter(function(x){return x.code===K})[0];
   if(!g){ended();return}
   var newf=g.new||[];
-  app.innerHTML='<h1>'+esc(g.group)+'</h1><div class="sub">اختر ما تريد أن تفتحه</div><div class="grid">'+g.files.map(function(f){
+  function btn(f){
     var t=esc(cat[f]||f)+(newf.indexOf(f)>-1?' ✨ جديد':'');
-    return '<a class="btn" href="'+encodeURI(f)+'?k='+encodeURIComponent(K)+'">'+t+'</a>'}).join('')+'</div>';
+    return '<a class="btn" href="'+encodeURI(f)+'?k='+encodeURIComponent(K)+'">'+t+'</a>'}
+  var used={},h='<h1>'+(g.shared?'كورساتي':esc(g.group))+'</h1><div class="sub">اختر ما تريد أن تفتحه</div>';
+  function sec(name,list){if(list.length)h+='<div class="sec"><h2>'+esc(name)+'</h2><div class="grid">'+list.map(btn).join('')+'</div></div>'}
+  (c.courses||[]).forEach(function(co){
+    var list=co.files.filter(function(f){return g.files.indexOf(f)>-1&&!used[f]});
+    list.forEach(function(f){used[f]=1});sec(co.name,list);
+  });
+  sec('مواد أخرى',g.files.filter(function(f){return !used[f]}));
+  app.innerHTML=h;
 }).catch(function(){app.innerHTML='<div class="card">تعذّر التحميل، حاول مرة أخرى</div>'});
 </script>
 </body>

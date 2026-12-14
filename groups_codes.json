@@ -166,6 +166,45 @@
     1,
     2
    ]
+  },
+  {
+   "section": "المجموعات",
+   "group": "نسخة المجموعات",
+   "code": "all-7351",
+   "shared": true,
+   "files": [
+    "mental-add.html",
+    "table-2-games-1.html",
+    "table-4-games-1.html",
+    "table-5-games-1.html",
+    "kanz-darb.html",
+    "kanz-vida-darb.html",
+    "vida11-game.html",
+    "vida1plus-game.html"
+   ],
+   "new": [],
+   "langs": [
+    "tr",
+    "en",
+    "de",
+    "nl"
+   ],
+   "link": "https://eng-nahed.github.io/soliman/group.html?k=all-7351",
+   "axes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ]
   }
  ],
  "results": {

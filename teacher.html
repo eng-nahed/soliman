@@ -61,6 +61,13 @@ tr.head td .cnt{display:inline-block;background:var(--o);border:1px solid var(--
 .card{background:var(--cream);border:2px solid var(--y);border-radius:18px;padding:22px;max-width:420px;margin:30px auto;text-align:center;font-size:18px}
 footer{background:var(--b);color:#fff;text-align:center;padding:10px;font-size:14px}
 @media(max-width:600px){h1{font-size:23px}.stat{min-width:95px;padding:4px 12px}.stat .n{font-size:24px}.tab{font-size:16px;padding:5px 14px}}
+.nav{position:sticky;top:0;z-index:5;background:var(--cream);border:2px solid var(--y);border-radius:16px;padding:10px;margin-bottom:14px}
+.nav .bar{margin-bottom:8px}.nav .chips{margin-bottom:0}
+.tab.big{font-size:21px;padding:8px 34px}
+.wrap.flat{max-height:none}
+.full{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;font-weight:800;font-size:17px}
+h2{text-align:center;font-size:21px;margin:22px 0 10px}
+@media(max-width:600px){main{padding:10px 6px}.nav{padding:6px}.nav .bar{gap:6px;margin-bottom:6px}.tab.big{font-size:15px;padding:5px 10px}.search{width:100%;font-size:15px;padding:3px 10px}.chips{gap:4px}.chip{font-size:13px;padding:1px 9px}table{font-size:14px}td,th{padding:5px 4px}td.r{min-width:0}.name{font-size:14px}.fn{font-size:11px;word-break:break-all}.b{font-size:12px;padding:2px 7px}}
 </style>
 </head>
 <body>
@@ -70,8 +77,8 @@ footer{background:var(--b);color:#fff;text-align:center;padding:10px;font-size:1
 <script>
 var app=document.getElementById('app');
 var K=(new URLSearchParams(location.search).get('k')||'').trim();
-var D,cat,base,TAB='files',COURSE='all',Q='',OPEN={};
-try{TAB=localStorage.getItem('tch-tab')||'files'}catch(e){}
+var D,cat,base,TAB='teacher',COURSE='all',Q='',OPEN={};
+try{if(localStorage.getItem('tch-tab')==='groups')TAB='groups'}catch(e){}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function fl(f,k){return base+encodeURI(f)+'?k='+encodeURIComponent(k)}
 function gl(g){return g.link||base+'group.html?k='+encodeURIComponent(g.code)}
@@ -113,6 +120,7 @@ function render(){
    +'<div class="stats"><div class="stat"><div class="n">'+nC+'</div><div class="l">كورسات</div></div>'
    +'<div class="stat"><div class="n">'+nFiles+'</div><div class="l">مواد</div></div>'
    +'<div class="stat"><div class="n">'+nG+'</div><div class="l">مجموعات</div></div></div>'
+   +(shared()?'<div class="bar"><b>صفحة المجموعات كاملة:</b>'+bCp(gl(shared()),'نسخ الرابط')+bOp(gl(shared()))+'</div>':'')
    +'<div class="bar">'
    +'<button class="tab'+(TAB==='files'?' on':'')+'" onclick="setTab(\'files\')">📚 المواد حسب الكورس</button>'
    +'<button class="tab'+(TAB==='groups'?' on':'')+'" onclick="setTab(\'groups\')">👥 المجموعات</button>'
@@ -132,36 +140,57 @@ function setC(c){COURSE=c;render()}
 function setQ(v){Q=v.trim().toLowerCase();refreshTable()}
 function toggle(i){OPEN[i]=!OPEN[i];refreshTable()}
 
-function tFiles(){
-  var h='<div class="wrap"><table><thead><tr><th>#</th><th>المادة</th><th>المجموعات التي تراها</th><th>رابط المعلمة</th><th>أزرار</th></tr></thead><tbody>',n=0,any=false;
+function shared(){return (D.groups||[]).filter(function(g){return g.shared})[0]}
+function render(){
+  var h='<div class="nav"><div class="bar">'
+   +'<button class="tab big'+(TAB==='teacher'?' on':'')+'" onclick="setTab(\'teacher\')">👩‍🏫 جدول المعلمة</button>'
+   +'<button class="tab big'+(TAB==='groups'?' on':'')+'" onclick="setTab(\'groups\')">👥 جدول المجموعات</button>'
+   +'<input class="search" id="q" placeholder="🔍 ابحث باسم المادة…" value="'+esc(Q)+'" oninput="setQ(this.value)"></div>'
+   +'<div class="chips"><button class="chip'+(COURSE==='all'?' on':'')+'" onclick="setC(\'all\')">كل الكورسات</button>';
+  courseList().forEach(function(c){h+='<button class="chip'+(COURSE===c.name?' on':'')+'" data-c="'+esc(c.name)+'" onclick="setC(this.getAttribute(\'data-c\'))">'+esc(c.name)+'</button>'});
+  app.innerHTML=h+'</div></div><div id="tbl">'+body()+'</div>';
+}
+function body(){return TAB==='teacher'?tFiles(D.teacher):tGroupsPage()}
+function refreshTable(){document.getElementById('tbl').innerHTML=body()}
+function setTab(t){TAB=t;try{localStorage.setItem('tch-tab',t)}catch(e){}render();window.scrollTo(0,0)}
+function setC(c){COURSE=c;render();window.scrollTo(0,0)}
+function setQ(v){Q=v.trim().toLowerCase();refreshTable()}
+function toggle(i){OPEN[i]=!OPEN[i];refreshTable()}
+
+function tFiles(code,only){
+  var h='<div class="wrap flat"><table><thead><tr><th>#</th><th>المادة</th><th>فتح</th><th>نسخ الرابط</th><th>تنزيل</th></tr></thead><tbody>',n=0,any=false;
   courseList().forEach(function(c){
     if(COURSE!=='all'&&COURSE!==c.name)return;
     var rows='',k=0;
     c.files.forEach(function(f){
-      var gs=groupsOf(f);
-      if(!match(cat[f]||f,f,c.name,gs.map(function(g){return g.group}).join(' ')))return;
+      if(only&&only.indexOf(f)<0)return;
+      if(!match(cat[f]||f,f,c.name))return;
       k++;n++;
       rows+='<tr class="row"><td class="num">'+n+'</td>'
         +'<td class="r"><span class="name">'+esc(cat[f]||f)+'</span><span class="fn">'+esc(f)+'</span></td>'
-        +'<td>'+(gs.length?gs.map(function(g){return '<span class="pill">'+esc(g.group)+((g.new||[]).indexOf(f)>-1?'<span class="new">✨ جديد</span>':'')+'</span>'}).join(''):'<span style="opacity:.7">لا توجد</span>')+'</td>'
-        +'<td>'+bCp(fl(f,D.teacher),'نسخ')+'</td>'
-        +'<td><div class="acts">'+bOp(fl(f,D.teacher))+bDl(f)+'</div></td></tr>';
+        +'<td>'+bOp(fl(f,code))+'</td><td>'+bCp(fl(f,code),'نسخ')+'</td><td>'+bDl(f)+'</td></tr>';
     });
     if(k){any=true;h+='<tr class="head"><td colspan="5">📘 '+esc(c.name)+'<span class="cnt">'+k+' مواد</span></td></tr>'+rows}
   });
   if(!any)h+='<tr><td colspan="5" class="empty">لا توجد نتائج</td></tr>';
   return h+'</tbody></table></div>';
 }
+function tGroupsPage(){
+  var S=shared(),h='';
+  if(S)h+='<div class="full"><span>رابط المجموعات (كل الكورسات):</span>'+bCp(gl(S),'نسخ الرابط')+bOp(gl(S))+'</div>'+tFiles(S.code,S.files||[]);
+  h+='<h2><button class="b ex" onclick="toggle(\'old\')">'+(OPEN.old?'إخفاء المجموعات السابقة ▲':'مجموعاتي السابقة وكلمات المرور ▼')+'</button></h2>';
+  return h+(OPEN.old?tGroups():'');
+}
 
 function tGroups(){
   var h='<div class="wrap"><table><thead><tr><th>#</th><th>المجموعة</th><th>كلمة المرور</th><th>المواد</th><th>رابط المجموعة</th><th>أزرار</th></tr></thead><tbody>',n=0,last=null,any=false;
   var gs=D.groups||[];
-  var secs={};gs.forEach(function(g){(secs[g.section]=secs[g.section]||[]).push(g)});
+  var secs={};gs.filter(function(g){return !g.shared}).forEach(function(g){(secs[g.section]=secs[g.section]||[]).push(g)});
   Object.keys(secs).forEach(function(s){
     var rows='',k=0;
     secs[s].forEach(function(g){
       var i=gs.indexOf(g),files=g.files||[];
-      if(!match(g.group,g.section,g.code,files.map(function(f){return cat[f]||f}).join(' ')))return;
+      
       k++;n++;
       var nw=(g.new||[]).length;
       rows+='<tr class="row"><td class="num">'+n+'</td>'
@@ -180,24 +209,6 @@ function tGroups(){
   });
   if(!any)h+='<tr><td colspan="6" class="empty">لا توجد نتائج</td></tr>';
   return h+'</tbody></table></div>';
-}
-
-function tMap(){
-  var gs=D.groups||[];
-  var h='<div class="wrap mx"><table><thead><tr><th>المادة</th>'+gs.map(function(g){return '<th class="g">'+esc(g.group)+'<br><span style="font-size:12px;font-weight:400">'+esc(g.section)+'</span></th>'}).join('')+'</tr></thead><tbody>',any=false;
-  courseList().forEach(function(c){
-    if(COURSE!=='all'&&COURSE!==c.name)return;
-    var rows='';
-    c.files.forEach(function(f){
-      if(!match(cat[f]||f,f,c.name))return;
-      rows+='<tr class="row"><td class="r"><span class="name">'+esc(cat[f]||f)+'</span></td>'+gs.map(function(g){
-        var has=(g.files||[]).indexOf(f)>-1,nw=(g.new||[]).indexOf(f)>-1;
-        return '<td class="c'+(has?(nw?' nw':' yes'):'')+'">'+(has?(nw?'✨':'✔'):'')+'</td>'}).join('')+'</tr>';
-    });
-    if(rows){any=true;h+='<tr class="head"><td colspan="'+(gs.length+1)+'">📘 '+esc(c.name)+'</td></tr>'+rows}
-  });
-  if(!any)h+='<tr><td colspan="'+(gs.length+1)+'" class="empty">لا توجد نتائج</td></tr>';
-  return h+'</tbody></table></div><div class="legend">✔ المادة عند المجموعة &nbsp;·&nbsp; ✨ عندها وعليها علامة «جديد» &nbsp;·&nbsp; فارغ = ليست عندها</div>';
 }
 
 fetch('groups_codes.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(c){
