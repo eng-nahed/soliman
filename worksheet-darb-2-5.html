@@ -2062,8 +2062,8 @@ function tryUnlock(){const i=document.getElementById('lkin');if(!i)return;const 
  fetch(KZ_LOCK.url+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{const g=(d.groups||[]).find(x=>String(x.code)===v);
   if(g){GRP=mkGrp(g);st.grp=GRP;st.revoked=false;save();afterGate()}else bad('الرمز غير صحيح')}).catch(()=>bad('تعذّر التحقق من الرمز، تأكد من الاتصال بالإنترنت'))}
 function urlCode(){let k=null;try{k=new URLSearchParams(location.search).get('k')}catch(e){}
- if(!k||TEACHER||!/^https?:/.test(location.protocol))return;
- try{const u=new URL(location.href);u.searchParams.delete('k');history.replaceState(null,'',u.pathname+(u.search||'')+u.hash)}catch(e){}
+ if(!k||TEACHER||window.WS_FIX||!/^https?:/.test(location.protocol))return;
+ try{const u=new URL(location.href);history.replaceState(null,'',u.pathname+(u.search||'')+u.hash)}catch(e){}
  fetch(KZ_LOCK.url+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{const g=(d.groups||[]).find(x=>String(x.code)===String(k).trim());
   if(g){GRP=mkGrp(g);st.grp=GRP;st.revoked=false}else{GRP=null;delete st.grp;st.revoked=true;document.body.classList.remove('wsp')}
   save();fixLang();if(view==='plat')afterGate();else if(view==='cover')render()}).catch(()=>{})}
