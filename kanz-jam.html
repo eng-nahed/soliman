@@ -2700,7 +2700,7 @@ document.addEventListener('click',e=>{
  const dk=t.closest&&t.closest('.kz-dk');
  if(dk){const k=dk.dataset.dk;if(k==='fs'){presOpen('scroll')}else{presOpen('click');if(k==='all')presAll();else if(k==='rec')presRec(true)}return}
  if(t.id==='lkgo'){tryUnlock();return}
- const rs=t.closest&&t.closest('[data-rs]');if(rs){const d=UD(),pr=rs.dataset.rs.split('-'),w=pr[0]==='w',arr=w?WORD_ALL():PRAC_ALL();d.ans=d.ans||{};arr.forEach(q=>{delete d.ans[hq(q)]});if(pr[1]==='new')d[w?'ws':'ps']=1+Math.floor(Math.random()*2e9);d[w?'wrr':'prr']=1;save();delete document.getElementById('main').dataset.mid;document.getElementById('main').innerHTML=mainHTML();window.scrollTo(0,0);afterMain();return}
+ const rs=t.closest&&t.closest('[data-rs]');if(rs){const d=UD(),pr=rs.dataset.rs.split('-'),w=pr[0]==='w',arr=w?WORD_ALL():PRAC_ALL();d.ans=d.ans||{};arr.concat(w||!LES().prep?[]:LES().prep()).forEach(q=>{delete d.ans[hq(q)]});if(pr[1]==='new')d[w?'ws':'ps']=1+Math.floor(Math.random()*2e9);d[w?'wrr':'prr']=1;save();delete document.getElementById('main').dataset.mid;document.getElementById('main').innerHTML=mainHTML();window.scrollTo(0,0);afterMain();return}
  if(t.id==='chname'){askName(true);return}
  if(t.id==='enter'){view='plat';render();if(WSM()){const b=document.querySelector('[data-ls="'+WSP.i+',0"]');if(b)b.click();document.getElementById('side').classList.remove('open')}else if(window.matchMedia('(max-width:860px)').matches)document.getElementById('side').classList.add('open');askFS();return}
  if(t.id==='thome'||t.id==='mhome'){view='cover';render();return}
