@@ -90,10 +90,36 @@ function dl(b){
 function bCp(u,t){return '<button class="b cp" data-u="'+esc(u)+'" onclick="cp(this)">'+esc(t)+'</button>'}
 function bOp(u){return '<a class="b op" href="'+esc(u)+'" target="_blank" rel="noopener">فتح</a>'}
 function bDl(f){return '<button class="b dl" data-f="'+esc(f)+'" onclick="dl(this)">تنزيل</button>'}
+/* اسم الملف = الكورس - النشاط - النوع، مثل multiplication-table5-games.html
+   الكورس من أول الاسم (key في الدفتر)، والنوع من آخر كلمة: games ألعاب، kanz كنز، worksheet أوراق عمل.
+   الملفات القديمة (أسماؤها لا تتبع القاعدة) تبقى في الكورس والقسم المكتوبين في الدفتر */
+var TYPES={games:'ألعاب',kanz:'كنز',worksheet:'أوراق عمل'},ORDER=['كنز','ألعاب','أوراق عمل'];
 function courses(){
-  return (D.courses||[]).map(function(c){
-    var secs=c.sections||[{title:'المواد',files:c.files||[]}];
-    return {name:c.name,secs:secs.filter(function(x){return x.files.length}),n:secs.reduce(function(a,x){return a+x.files.length},0)};
+  var cs=D.courses||[],owner={},legacy={},order=[];
+  function add(f){if(order.indexOf(f)<0)order.push(f)}
+  cs.forEach(function(c,i){
+    (c.files||[]).forEach(function(f){owner[f]=i;add(f)});
+    (c.sections||[]).forEach(function(x){x.files.forEach(function(f){legacy[f]=x.title;if(owner[f]==null)owner[f]=i;add(f)})});
+  });
+  Object.keys(cat).forEach(add);
+  (D.groups||[]).forEach(function(g){(g.files||[]).forEach(add)});
+  var out=cs.map(function(c){return {name:c.name,files:[]}}),rest=[];
+  order.forEach(function(f){
+    var best=-1,len=0;
+    cs.forEach(function(c,i){if(c.key&&f.indexOf(c.key+'-')===0&&c.key.length>len){best=i;len=c.key.length}});
+    var i=best>=0?best:owner[f];
+    if(i==null)rest.push(f);else out[i].files.push(f);
+  });
+  if(rest.length)out.push({name:'ملفات أخرى',files:rest});
+  return out.map(function(c){
+    var by={},titles=[];
+    c.files.forEach(function(f){
+      var m=/-(games|kanz|worksheet)\.html$/.exec(f);
+      var t=m?TYPES[m[1]]:(legacy[f]||'مواد');
+      if(!by[t]){by[t]=[];titles.push(t)}by[t].push(f);
+    });
+    titles.sort(function(x,y){var i=ORDER.indexOf(x),j=ORDER.indexOf(y);return (i<0?9:i)-(j<0?9:j)});
+    return {name:c.name,secs:titles.map(function(t){return {title:t,files:by[t]}}),n:c.files.length};
   }).filter(function(c){return c.n})
 }
 function sg(){return (D.groups||[])[0]}

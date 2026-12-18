@@ -50,7 +50,8 @@
    ],
    "files": [
     "mental-add.html"
-   ]
+   ],
+   "key": "mental"
   },
   {
    "name": "كورس الجمع",
@@ -64,7 +65,8 @@
    ],
    "files": [
     "kanz-jam.html"
-   ]
+   ],
+   "key": "addition"
   },
   {
    "name": "كورس جداول الضرب",
@@ -108,7 +110,8 @@
     "table-9-games.html",
     "table-12-games.html",
     "worksheet-darb-2-5.html"
-   ]
+   ],
+   "key": "multiplication"
   },
   {
    "name": "كورس الفيدا ضرب",
@@ -131,7 +134,8 @@
     "kanz-vida-darb.html",
     "vida11-game.html",
     "vida1plus-game.html"
-   ]
+   ],
+   "key": "vida"
   }
  ],
  "groups": [
