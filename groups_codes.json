@@ -20,7 +20,8 @@
   "table-2-games-1.html": "https://eng-nahed.github.io/soliman/table-2-games-1.html?k=13579",
   "table-4-games-1.html": "https://eng-nahed.github.io/soliman/table-4-games-1.html?k=13579",
   "table-5-games-1.html": "https://eng-nahed.github.io/soliman/table-5-games-1.html?k=13579",
-  "kanz-jam.html": "https://eng-nahed.github.io/soliman/kanz-jam.html?k=13579"
+  "kanz-jam.html": "https://eng-nahed.github.io/soliman/kanz-jam.html?k=13579",
+  "fen3-fossils.html": "https://eng-nahed.github.io/soliman/fen3-fossils.html?k=13579"
  },
  "catalog": {
   "mental-add.html": "الجمع الذهني",
@@ -41,7 +42,8 @@
   "table-2-games-1.html": "ألعاب جدول ضرب 2 (قديمة)",
   "table-4-games-1.html": "ألعاب جدول ضرب 4 (قديمة)",
   "table-5-games-1.html": "ألعاب جدول ضرب 5 (قديمة)",
-  "kanz-jam.html": "كنز الجمع"
+  "kanz-jam.html": "كنز الجمع",
+  "fen3-fossils.html": "الأحافير – Fosil Oluşumu (العلوم)"
  },
  "old_files": [
   "table-2-games-1.html",
@@ -93,6 +95,12 @@
     "kanz-vida-darb.html",
     "vida11-game.html",
     "vida1plus-game.html"
+   ]
+  },
+  {
+   "name": "الصف الثالث – العلوم (Fen Bilimleri)",
+   "files": [
+    "fen3-fossils.html"
    ]
   }
  ],
