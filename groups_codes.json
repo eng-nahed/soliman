@@ -21,7 +21,8 @@
   "table-4-games-1.html": "https://eng-nahed.github.io/soliman/table-4-games-1.html?k=13579",
   "table-5-games-1.html": "https://eng-nahed.github.io/soliman/table-5-games-1.html?k=13579",
   "kanz-jam.html": "https://eng-nahed.github.io/soliman/kanz-jam.html?k=13579",
-  "fen3-fossils.html": "https://eng-nahed.github.io/soliman/fen3-fossils.html?k=13579"
+  "fen3-fossils.html": "https://eng-nahed.github.io/soliman/fen3-fossils.html?k=13579",
+  "fen3-fossils-games.html": "https://eng-nahed.github.io/soliman/fen3-fossils-games.html?k=13579"
  },
  "catalog": {
   "mental-add.html": "الجمع الذهني",
@@ -43,7 +44,8 @@
   "table-4-games-1.html": "ألعاب جدول ضرب 4 (قديمة)",
   "table-5-games-1.html": "ألعاب جدول ضرب 5 (قديمة)",
   "kanz-jam.html": "كنز الجمع",
-  "fen3-fossils.html": "الأحافير – Fosil Oluşumu (العلوم)"
+  "fen3-fossils.html": "الأحافير – Fosil Oluşumu (العلوم)",
+  "fen3-fossils-games.html": "ألعاب الأحافير – الصف الثالث (العلوم)"
  },
  "old_files": [
   "table-2-games-1.html",
@@ -101,6 +103,12 @@
    "name": "الصف الثالث – العلوم (Fen Bilimleri)",
    "files": [
     "fen3-fossils.html"
+   ]
+  },
+  {
+   "name": "ألعاب الصف الثالث – العلوم (Fen Bilimleri)",
+   "files": [
+    "fen3-fossils-games.html"
    ]
   }
  ],
@@ -249,7 +257,8 @@
     "table-2-games-1.html",
     "table-4-games-1.html",
     "table-5-games-1.html",
-    "fen3-fossils.html"
+    "fen3-fossils.html",
+    "fen3-fossils-games.html"
    ],
    "new": [
     "worksheet-darb-2-5.html",
@@ -263,7 +272,8 @@
     "table-9-games.html",
     "table-12-games.html",
     "kanz-jam.html",
-    "fen3-fossils.html"
+    "fen3-fossils.html",
+    "fen3-fossils-games.html"
    ],
    "langs": [
     "tr",
