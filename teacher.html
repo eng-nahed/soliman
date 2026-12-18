@@ -14,7 +14,7 @@ body{font-family:"Baloo Bhaijaan 2",Tahoma,sans-serif;background:linear-gradient
 .top{background:var(--b);color:#fff;text-align:center;padding:10px}
 .top b{display:inline-block;background:var(--o);border:2px solid var(--y);border-radius:14px;padding:3px 22px;font-size:20px}
 .top small{display:block;margin-top:3px;font-size:14px}
-main{flex:1;width:100%;max-width:1100px;margin:0 auto;padding:18px 14px}
+main{flex:1;width:100%;max-width:1400px;margin:0 auto;padding:18px 14px}
 h1{text-align:center;font-size:28px;margin-bottom:14px}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
 .pane{background:#fff;border:2px solid var(--y);border-radius:18px;overflow:hidden}
@@ -37,10 +37,11 @@ tr.sec td{background:var(--sky);color:#fff;font-weight:800;text-align:right;font
 .box{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;background:var(--cream);border:2px solid var(--y);border-radius:14px;padding:8px 14px;margin-bottom:12px;font-size:17px;font-weight:800}
 .pw{direction:ltr;display:inline-block;background:#fff;border:1px solid var(--y);border-radius:8px;padding:0 10px;font-weight:800}
 .acts{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
-.b{font:inherit;font-size:14px;font-weight:800;color:#fff;border:2px solid var(--y);border-radius:10px;padding:2px 12px;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-block}
+.b{font:inherit;font-size:14px;font-weight:800;color:#fff;border:2px solid var(--y);border-radius:10px;padding:2px 9px;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-block}
 .b.op{background:var(--sky)}.b.cp{background:var(--o)}.b.dl{background:var(--db)}
 .lock{font-size:14px;font-weight:700}
 .lk{display:block;font-size:13px;font-weight:400}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
 .pane.one{max-width:640px;margin:0 auto}
 .sech{display:inline-block;background:var(--o);color:#fff;border:2px solid var(--y);border-radius:14px;padding:2px 18px;font-size:19px;font-weight:800;margin:14px 0 8px}
 .wrapt{margin-bottom:6px}
@@ -48,6 +49,7 @@ tr.sec td{background:var(--sky);color:#fff;font-weight:800;text-align:right;font
 .card{background:var(--cream);border:2px solid var(--y);border-radius:18px;padding:22px;max-width:420px;margin:30px auto;text-align:center;font-size:18px}
 .wrapt{background:#fff;border:2px solid var(--y);border-radius:16px;overflow:auto;max-height:75vh}
 footer{background:var(--b);color:#fff;text-align:center;padding:10px;font-size:14px}
+@media(max-width:900px){.cols2{grid-template-columns:1fr}}
 @media(max-width:700px){.cols{grid-template-columns:1fr}h1{font-size:23px}table{font-size:15px}}
 </style>
 </head>
@@ -86,7 +88,6 @@ function courses(){
   }).filter(function(c){return c.n})
 }
 function sg(){return (D.groups||[])[0]}
-function sBtns(f){var g=sg();return g?bCp(fl(f,g.code),'نسخ رابط الطلاب'):''}
 function go(h){location.hash=h}
 
 /* الشاشة الرئيسية: أسماء الكورسات فقط */
@@ -102,20 +103,29 @@ function home(){
   app.innerHTML=h+'</tbody></table></div>';
 }
 
-/* صفحة الكورس: موادّه مقسمة (كنز، ألعاب، أوراق عمل) */
+/* صفحة الكورس: عمودان (يمين: كنز وأوراق عمل، يسار: ألعاب)، ولكل مادة أزرار المعلمة وأزرار الطلاب */
+function trio(k,f){
+  var u=fl(f,k);
+  return '<div class="acts">'+bCp(u,'نسخ')+bOp(u)+bDl(f)+'</div>';
+}
+function secTable(sc){
+  var h='<div class="sech">'+esc(sc.title)+' <span class="cnt">'+sc.files.length+'</span></div><div class="wrapt"><table><thead><tr><th>المادة</th><th>👩‍🏫 للمعلمة</th><th>🎓 للطلاب</th></tr></thead><tbody>';
+  var g=sg();
+  sc.files.forEach(function(f){
+    h+='<tr><td class="r"><span class="name">'+esc(cat[f]||f)+'</span><span class="fn">'+esc(f)+'</span></td>'
+      +'<td>'+trio(D.teacher,f)+'</td><td>'+(g?trio(g.code,f):'—')+'</td></tr>';
+  });
+  return h+'</tbody></table></div>';
+}
 function courseView(i){
   var c=courses()[i];if(!c){home();return}
+  var R=c.secs.filter(function(x){return x.title!=='ألعاب'}),L=c.secs.filter(function(x){return x.title==='ألعاب'});
   var h='<button class="back" onclick="go(\'\')">› رجوع</button><h1>📘 '+esc(c.name)+'</h1>';
-  c.secs.forEach(function(sc){
-    h+='<div class="sech">'+esc(sc.title)+' <span class="cnt">'+sc.files.length+'</span></div><div class="wrapt"><table><thead><tr><th>المادة</th><th>رابط الطلاب</th><th>رابط المعلمة</th><th>أزرار</th></tr></thead><tbody>';
-    sc.files.forEach(function(f){
-      h+='<tr><td class="r"><span class="name">'+esc(cat[f]||f)+'</span><span class="fn">'+esc(f)+'</span></td>'
-        +'<td>'+sBtns(f)+'</td><td>'+bCp(fl(f,D.teacher),'نسخ رابط المعلمة')+'</td>'
-        +'<td><div class="acts">'+bOp(fl(f,D.teacher))+bDl(f)+'</div></td></tr>';
-    });
-    h+='</tbody></table></div>';
-  });
-  app.innerHTML=h;
+  var two=R.length&&L.length;
+  h+='<div class="'+(two?'cols2':'')+'">';
+  if(R.length)h+='<div>'+R.map(secTable).join('')+'</div>';
+  if(L.length)h+='<div>'+L.map(secTable).join('')+'</div>';
+  app.innerHTML=h+'</div>';
 }
 
 function route(){
