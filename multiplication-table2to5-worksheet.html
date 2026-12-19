@@ -2597,6 +2597,69 @@ var RO=window.ResizeObserver?new ResizeObserver(function(es){es.forEach(function
 if(RO)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.querySelectorAll)n.querySelectorAll('.kz-mt').forEach(function(t){RO.observe(t)})})})}).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
+<script>/* اسم الطالب لجيم مان (النداء). الكنز بلا اختيار شخصية فتُستعمل صيغ محايدة */try{Object.defineProperty(window,'__PLAYER',{configurable:true,get:function(){return{name:(typeof st!=='undefined'&&st&&st.name)||'',g:'n'}}})}catch(e){}</script>
+<script>(function(){
+/* صيغ: 0 ولد، 1 بنت، 2 مثنى مذكر، 3 مثنى مؤنث، 4 جمع، 5 محايد (الكنز والورقة: بلا اختيار شخصية) */
+function GMN(raw,g){
+ var s=String(raw||'').trim(), fem=g==='girl', names=[];
+ var group=/(^|\s)(ال)?[أا]بطال($|\s)|^(ال)?مجموعة/.test(s);
+ if(!group) names=s.split(/\s*[,،.؛;+\/\-–]+\s*|\s+و\s+/).map(function(x){return x.replace(/^يا\s+/,'').trim()}).filter(Boolean);
+ var f=group||names.length>=3?4:names.length===2?(fem?3:2):(fem?1:(g==='boy'?0:5));
+ var voc=f===4?'يا أبطال':names.length?names.map(function(n){return 'يا '+n}).join(' و'):'';
+ return {f:f,voc:voc};
+}
+window.GMN=GMN;
+var P=[
+ ['برافو','برافو','برافو','برافو','برافو','برافو'],
+ ['أحسنت','أحسنتِ','أحسنتما','أحسنتما','أحسنتم','عمل رائع'],
+ ['ما شاء الله عليك','ما شاء الله عليكِ','ما شاء الله عليكما','ما شاء الله عليكما','ما شاء الله عليكم','ما شاء الله عليك'],
+ ['بارك الله فيك','بارك الله فيكِ','بارك الله فيكما','بارك الله فيكما','بارك الله فيكم','بارك الله فيك'],
+ ['حفظك الله','حفظكِ الله','حفظكما الله','حفظكما الله','حفظكم الله','حفظك الله'],
+ ['يا عين عليك','يا عين عليكِ','يا عين عليكما','يا عين عليكما','يا عين عليكم','يا عين عليك'],
+ ['يا سلام عليك','يا سلام عليكِ','يا سلام عليكما','يا سلام عليكما','يا سلام عليكم','يا سلام عليك'],
+ ['الله عليك','الله عليكِ','الله عليكما','الله عليكما','الله عليكم','الله عليك'],
+ ['يا حبيبي','يا حبيبتي','يا حبايبي','يا حبايبي','يا حبايبي','يا قلبي'],
+ ['أنت بطل','أنتِ بطلة','أنتما بطلان','أنتما بطلتان','أنتم أبطال','إنجاز بطولي'],
+ ['شاطر','شاطرة','شاطران','شاطرتان','شطّار','شغل شاطر'],
+ ['ممتاز','ممتازة','ممتازان','ممتازتان','ممتازون','إجابة ممتازة'],
+ ['أنت نجم','أنتِ نجمة','أنتما نجمان','أنتما نجمتان','أنتم نجوم','أنت تلمع كالنجوم'],
+ ['عبقري','عبقرية','عبقريان','عبقريتان','عباقرة','تفكير عبقري'],
+ ['رائع','رائعة','رائعان','رائعتان','رائعون','إجابة رائعة']];
+var W=[
+ ['أعد المحاولة','أعيدي المحاولة','أعيدا المحاولة','أعيدا المحاولة','أعيدوا المحاولة','محاولة أخرى'],
+ ['قريب!','قريب!','قريب!','قريب!','قريب!','قريب!'],
+ ['ولا يهمك','ولا يهمكِ','ولا يهمكما','ولا يهمكما','ولا يهمكم','لا بأس'],
+ ['جرّب كمان','جرّبي كمان','جرّبا كمان','جرّبا كمان','جرّبوا كمان','مرة ثانية']];
+var IDL={'هيّا يا بطل!':['هيّا يا بطل!','هيّا يا بطلة!','هيّا يا بطلان!','هيّا يا بطلتان!','هيّا يا أبطال!','هيّا!'],
+ 'دقّق يا بطل!':['دقّق يا بطل!','دقّقي يا بطلة!','دقّقا يا بطلان!','دقّقا يا بطلتان!','دقّقوا يا أبطال!','لنتأمل معاً!'],
+ 'فكّر يا بطل':['فكّر يا بطل','فكّري يا بطلة','فكّرا يا بطلان','فكّرا يا بطلتان','فكّروا يا أبطال','لنفكّر معاً'],
+ 'أنا بانتظارك':['أنا بانتظارك','أنا بانتظاركِ','أنا بانتظاركما','أنا بانتظاركما','أنا بانتظاركم','أنا بانتظارك']};
+if(typeof stickMove!=='function'||typeof MOVES==='undefined') return;
+function me(){var w=window.__WHO||window.__PLAYER||{};return GMN(w.n||w.name,w.g)}
+function bag(n){var a=[],last=-1;return function(){if(!a.length){for(var i=0;i<n;i++)a.push(i);a.sort(function(){return Math.random()-.5});if(a[a.length-1]===last&&n>1)a.unshift(a.pop())}return last=a.pop()}}
+var bp=bag(P.length),bw=bag(W.length),cnt=0,streak=0;
+function praise(i,named){var w=me(),t=P[i==null?bp():i][w.f];return named&&w.voc&&!(w.voc==='يا أبطال'&&/أبطال/.test(t))?t+' '+w.voc+'!':t+'!'}
+function oops(){var w=me(),i=bw(),t=W[i][w.f];return i===2&&w.voc?t+' '+w.voc:t}
+function say(t){var b=document.getElementById('sbubble');if(b){b.textContent=t;b.classList.add('on')}}
+function fly(t){var w=me();stickMove('takeoff','joy',t||('صاروخ! 🚀'+(w.voc?' '+w.voc:'')),2600);if(window.gmFx)setTimeout(function(){gmFx(8)},300)}
+/* الطيران مكافأة فقط */
+var ix=OKMOVES.indexOf('takeoff');if(ix>=0)OKMOVES.splice(ix,1);
+var st=document.createElement('style');st.textContent='body:not(.gm-fin) #stick #sbubble{white-space:normal!important;width:max-content!important;max-width:min(calc(var(--u)*48),72vw)!important;text-align:center;line-height:1.35}';document.head.appendChild(st);
+var _sm=stickMove;stickMove=function(n,f,t,ms){var w=me();if(t==='يلا نبدأ! 👋'&&w.voc)t='يلا نبدأ '+w.voc+'! 👋';else if(IDL[t])t=IDL[t][w.f];return _sm(n,f,t,ms)};
+var _os=orangeSay;orangeSay=function(ok,txt){
+ if(txt){if(!ok)streak=0;return _os(ok,txt)}
+ _os(ok);
+ if(ok){streak++;cnt++;if(streak%3===0)fly();else say(praise(null,cnt%3===0))}
+ else{streak=0;say(oops())}};
+window.stickMid=function(){if(window.idleCancel)idleCancel();
+ setTimeout(function(){if(window.gmConfetti)gmConfetti(34);if(window.gmBalloons)gmBalloons(5);fly()},200);
+ setTimeout(function(){stickMove('legs','joy',praise(null,true),1600);if(window.gmFx)gmFx(5)},2700)};
+if(typeof stickFinale==='function'){var _fn=stickFinale;stickFinale=function(){var w=me();
+ var L=[2,3,6,5,4,9,12].map(function(i){return praise(i,true)});L.push('ألف مبروك'+(w.voc?' '+w.voc:'')+'!');window.FIN_TXT2=L;return _fn.apply(this,arguments)}}
+['startGame','SHGO'].forEach(function(k){var o=window[k];if(typeof o==='function')window[k]=function(n,av){streak=0;if(k==='SHGO')window.__WHO={n:n,g:av};return o.apply(this,arguments)}});
+window.GMX={oops:function(){stickSay('sad','sad',oops(),2600)},front:function(on){var s=document.getElementById('stick');if(s)s.style.zIndex=on?8950:''}};
+})();
+</script>
 <script>
 /* ربط جيم مان بالكنز: ينبّه وحده كل 10 ثوانٍ في التدريبات والمسائل حتى تُحَلّ كل الأسئلة */
 (function(){window.gmDone=function(){try{if(!(NEWL()&&(tab===2||tab===6)))return true;var a=document.querySelectorAll('#main .kz-q');return a.length>0&&[].every.call(a,function(x){return x.querySelector('.kz-msg.ok')})}catch(_){return true}};
