@@ -16,7 +16,9 @@
   "multiplication-table2to5-worksheet.html": "https://eng-nahed.github.io/soliman/multiplication-table2to5-worksheet.html?k=13579",
   "vida-multiplication-kanz.html": "https://eng-nahed.github.io/soliman/vida-multiplication-kanz.html?k=13579",
   "vida-table11-games.html": "https://eng-nahed.github.io/soliman/vida-table11-games.html?k=13579",
-  "vida-plus1-games.html": "https://eng-nahed.github.io/soliman/vida-plus1-games.html?k=13579"
+  "vida-plus1-games.html": "https://eng-nahed.github.io/soliman/vida-plus1-games.html?k=13579",
+  "grade3science-fossils-book.html": "https://eng-nahed.github.io/soliman/grade3science-fossils-book.html?k=13579",
+  "grade3science-fossils-games.html": "https://eng-nahed.github.io/soliman/grade3science-fossils-games.html?k=13579"
  },
  "catalog": {
   "mental-add-games.html": "الجمع الذهني",
@@ -33,7 +35,9 @@
   "multiplication-table6-games.html": "ألعاب جدول ضرب 6",
   "multiplication-table7-games.html": "ألعاب جدول ضرب 7",
   "multiplication-table8-games.html": "ألعاب جدول ضرب 8",
-  "multiplication-table9-games.html": "ألعاب جدول ضرب 9"
+  "multiplication-table9-games.html": "ألعاب جدول ضرب 9",
+  "grade3science-fossils-book.html": "الأحافير – Fosil Oluşumu (العلوم)",
+  "grade3science-fossils-games.html": "ألعاب الأحافير – الصف الثالث (العلوم)"
  },
  "courses": [
   {
@@ -132,6 +136,28 @@
     "vida-plus1-games.html"
    ],
    "key": "vida"
+  },
+  {
+   "name": "الصف الثالث – العلوم (Fen Bilimleri)",
+   "sections": [
+    {
+     "title": "كتاب",
+     "files": [
+      "grade3science-fossils-book.html"
+     ]
+    },
+    {
+     "title": "ألعاب",
+     "files": [
+      "grade3science-fossils-games.html"
+     ]
+    }
+   ],
+   "files": [
+    "grade3science-fossils-book.html",
+    "grade3science-fossils-games.html"
+   ],
+   "key": "grade3science"
   }
  ],
  "groups": [
@@ -154,7 +180,9 @@
     "multiplication-table2to5-worksheet.html",
     "vida-multiplication-kanz.html",
     "vida-table11-games.html",
-    "vida-plus1-games.html"
+    "vida-plus1-games.html",
+    "grade3science-fossils-book.html",
+    "grade3science-fossils-games.html"
    ],
    "new": [
     "multiplication-table2to5-worksheet.html",
@@ -166,7 +194,9 @@
     "multiplication-table6-games.html",
     "multiplication-table7-games.html",
     "multiplication-table8-games.html",
-    "multiplication-table9-games.html"
+    "multiplication-table9-games.html",
+    "grade3science-fossils-book.html",
+    "grade3science-fossils-games.html"
    ],
    "langs": [
     "tr",
