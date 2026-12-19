@@ -6,74 +6,49 @@
 <meta name="google" content="notranslate">
 <title>لوحة المعلمة</title>
 <style>
-:root{--b:#076fec;--db:#053fad;--sky:#05abff;--y:#ffd600;--o:#ff7e1c;--cream:#fff6e2;--g:#1fb35a}
+:root{--b:#076fec;--db:#053fad;--sky:#05abff;--y:#ffd600;--o:#ff7e1c;--cream:#fff6e2}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:"Baloo Bhaijaan 2",Tahoma,sans-serif;background:linear-gradient(160deg,#e9f5ff,#fff6e2);min-height:100vh;color:var(--db);display:flex;flex-direction:column;direction:rtl}
 *{scrollbar-width:thin;scrollbar-color:var(--sky) transparent}
 ::-webkit-scrollbar{width:7px;height:7px}::-webkit-scrollbar-thumb{background:var(--sky);border-radius:8px}
-.top{background:var(--b);color:#fff;text-align:center;padding:10px}
-.top b{display:inline-block;background:var(--o);border:2px solid var(--y);border-radius:14px;padding:3px 22px;font-size:20px}
-.top small{display:block;margin-top:3px;font-size:14px}
-main{flex:1;width:100%;max-width:1400px;margin:0 auto;padding:18px 14px}
-h1{text-align:center;font-size:28px;margin-bottom:14px}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
-.pane{background:#fff;border:2px solid var(--y);border-radius:18px;overflow:hidden}
-.pane h2{background:var(--b);color:#fff;text-align:center;padding:8px;font-size:21px}
-.pane .sc{max-height:70vh;overflow:auto}
-table{border-collapse:collapse;width:100%;font-size:17px}
-th{background:var(--sky);color:#fff;font-weight:800;padding:7px 10px;text-align:center;position:sticky;top:0;z-index:1}
-td{padding:9px 12px;border-top:1px solid #ffe9a0;vertical-align:middle;text-align:center}
-td.r{text-align:right}
-tr.go{cursor:pointer}
-tr.go:hover td{background:var(--cream)}
-tr.go td.ar{font-size:22px;font-weight:800;color:var(--o);width:36px}
-tr.sec td{background:var(--sky);color:#fff;font-weight:800;text-align:right;font-size:17px;padding:6px 12px}
-.name{font-weight:800;font-size:18px}
-.fn{direction:ltr;font-size:13px;opacity:.85;display:block;text-align:right}
-.cnt{display:inline-block;background:var(--o);color:#fff;border:1px solid var(--y);border-radius:12px;padding:0 12px;font-size:15px;font-weight:800;min-width:34px}
-.pill{display:inline-block;background:var(--cream);border:1px solid var(--y);border-radius:12px;padding:0 9px;margin:2px;font-size:14px}
-.new{display:inline-block;background:var(--o);color:#fff;border-radius:10px;padding:0 8px;font-size:13px;font-weight:800;margin-right:4px}
-.back{font:inherit;font-size:17px;font-weight:800;color:#fff;background:var(--sky);border:2px solid var(--y);border-radius:14px;padding:4px 18px;cursor:pointer;margin-bottom:12px}
-.box{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;background:var(--cream);border:2px solid var(--y);border-radius:14px;padding:8px 14px;margin-bottom:12px;font-size:17px;font-weight:800}
-.pw{direction:ltr;display:inline-block;background:#fff;border:1px solid var(--y);border-radius:8px;padding:0 10px;font-weight:800}
+.top{background:var(--b);color:#fff;text-align:center;padding:8px}
+.top b{display:inline-block;background:var(--o);border:2px solid var(--y);border-radius:14px;padding:2px 22px;font-size:19px}
+.top small{display:block;margin-top:2px;font-size:13px}
+.tabs{position:sticky;top:0;z-index:5;background:#fff;border-bottom:2px solid var(--y);display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:8px 10px;direction:ltr}
+.tab{font:inherit;font-size:18px;font-weight:800;color:#fff;background:var(--sky);border:2px solid var(--y);border-radius:14px;padding:3px 18px;cursor:pointer}
+.tab.on{background:var(--o)}
+.tab .n{display:inline-block;background:#fff;color:var(--db);border-radius:10px;padding:0 8px;font-size:14px;margin-left:6px}
+main{flex:1;width:100%;max-width:1100px;margin:0 auto;padding:12px 12px 20px}
+.cname{direction:ltr;text-align:center;font-size:26px;font-weight:800;margin:4px 0 10px}
+.wrapt{background:#fff;border:2px solid var(--y);border-radius:16px;overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th{background:var(--db);color:#fff;font-weight:800;padding:7px 10px;text-align:center;position:sticky;top:0}
+th.t{background:var(--b)}th.s{background:var(--o)}
+td{padding:7px 10px;border-top:1px solid #ffe9a0;vertical-align:middle;text-align:center}
+td.f{direction:ltr;text-align:left;font-weight:800;font-size:16px;word-break:break-all}
+td.s{background:var(--cream);border-right:2px solid var(--y)}
+tr.sec td{background:var(--o);color:#fff;font-size:20px;font-weight:800;text-align:left;direction:ltr;padding:4px 14px}
+.cnt{display:inline-block;background:#fff;color:var(--o);border-radius:12px;padding:0 10px;font-size:15px;font-weight:800;margin-left:8px}
+tbody tr:not(.sec):hover td{filter:brightness(.97)}
 .acts{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
-.b{font:inherit;font-size:13px;font-weight:800;color:#fff;border:2px solid var(--y);border-radius:10px;padding:2px 9px;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-block}
+.b{font:inherit;font-size:14px;font-weight:800;color:#fff;border:2px solid var(--y);border-radius:10px;padding:2px 11px;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-block}
 .b.op{background:var(--sky)}.b.cp{background:var(--o)}.b.dl{background:var(--db)}
-.lock{font-size:14px;font-weight:700}
-.lk{display:block;font-size:13px;font-weight:400}
-.home{max-width:720px;margin:0 auto}
-.types{display:block;font-size:14px;opacity:.85}
-.ct th.th-t{background:var(--b)}
-.ct th.th-s{background:var(--o)}
-.ct td.ct-s{background:var(--cream);border-right:2px solid var(--y)}
-.ct th:first-child{background:var(--db)}
-.ct tr.sec td{background:var(--o);color:#fff;font-size:18px;font-weight:800;text-align:right;padding:5px 14px}
-.ct tr.sec .cnt{background:#fff;color:var(--o);border-color:#fff}
-.ct td.ct-t{background:#fff}
-.ct tbody tr:not(.sec):hover td{filter:brightness(.97)}
-.wrapt.course{max-width:1050px;margin:0 auto;max-height:none;overflow:visible}
-.cols2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
-.sech{display:inline-block;background:var(--o);color:#fff;border:2px solid var(--y);border-radius:14px;padding:2px 18px;font-size:19px;font-weight:800;margin:14px 0 8px}
-.wrapt{margin-bottom:6px}
-.empty{padding:22px;text-align:center;font-size:18px}
 .card{background:var(--cream);border:2px solid var(--y);border-radius:18px;padding:22px;max-width:420px;margin:30px auto;text-align:center;font-size:18px}
-.wrapt{background:#fff;border:2px solid var(--y);border-radius:16px;overflow:auto;max-height:75vh}
 footer{background:var(--b);color:#fff;text-align:center;padding:10px;font-size:14px}
-@media(max-width:900px){.cols2{grid-template-columns:1fr}}
-@media(max-width:700px){.cols{grid-template-columns:1fr}h1{font-size:23px}table{font-size:15px}}
+@media(max-width:700px){table{font-size:14px}.b{padding:2px 8px;font-size:13px}.tab{font-size:16px;padding:2px 12px}}
 </style>
 </head>
 <body>
 <div class="top"><b>المعلمة ناهد سليمان</b><small>نتعلم . نبدع . نتفوق</small></div>
+<div class="tabs" id="tabs"></div>
 <main id="app"><div class="card">جارٍ التحميل…</div></main>
 <footer>جميع الحقوق محفوظة © المعلمة ناهد سليمان</footer>
 <script>
-var app=document.getElementById('app');
+var app=document.getElementById('app'),tabsEl=document.getElementById('tabs');
 var K=(new URLSearchParams(location.search).get('k')||'').trim();
 var D,cat,base;
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function fl(f,k){return base+encodeURI(f)+'?k='+encodeURIComponent(k)}
-function gl(g){return g.link||base+'group.html?k='+encodeURIComponent(g.code)}
 function cp(b){
   var u=b.getAttribute('data-u'),t=b.textContent;
   function ok(){b.textContent='تم ✔';setTimeout(function(){b.textContent=t},1400)}
@@ -87,13 +62,14 @@ function dl(b){
     b.textContent='تم ✔';setTimeout(function(){b.textContent='تنزيل'},1400)
   }).catch(function(){b.textContent='تعذّر';setTimeout(function(){b.textContent='تنزيل'},1800)})
 }
-function bCp(u,t){return '<button class="b cp" data-u="'+esc(u)+'" onclick="cp(this)">'+esc(t)+'</button>'}
-function bOp(u){return '<a class="b op" href="'+esc(u)+'" target="_blank" rel="noopener">فتح</a>'}
-function bDl(f){return '<button class="b dl" data-f="'+esc(f)+'" onclick="dl(this)">تنزيل</button>'}
-/* اسم الملف = الكورس - النشاط - النوع، مثل multiplication-table5-games.html
-   الكورس من أول الاسم (key في الدفتر)، والنوع من آخر كلمة: games ألعاب، kanz كنز، worksheet أوراق عمل.
-   الملفات القديمة (أسماؤها لا تتبع القاعدة) تبقى في الكورس والقسم المكتوبين في الدفتر */
-var TYPES={games:'ألعاب',kanz:'كنز',worksheet:'أوراق عمل'},ORDER=['كنز','ألعاب','أوراق عمل'];
+function trio(k,f){
+  var u=fl(f,k);
+  return '<div class="acts"><button class="b cp" data-u="'+esc(u)+'" onclick="cp(this)">نسخ</button><a class="b op" href="'+esc(u)+'" target="_blank" rel="noopener">فتح</a><button class="b dl" data-f="'+esc(f)+'" onclick="dl(this)">تنزيل</button></div>';
+}
+/* أسماء الكورسات والأقسام بالإنجليزية فقط: الكورس = أول كلمة في اسم الملف (key في الدفتر)، والقسم = آخر كلمة */
+var CNAMES={multiplication:'Multiplication',vida:'Vida',mental:'Mental',addition:'Addition'};
+var TYPES={games:'Games',kanz:'Kanz',worksheet:'Worksheets'},ORDER=['Kanz','Games','Worksheets'];
+function nat(a,b){return a.localeCompare(b,'en',{numeric:true})}
 function courses(){
   var cs=D.courses||[],owner={},legacy={},order=[];
   function add(f){if(order.indexOf(f)<0)order.push(f)}
@@ -103,72 +79,49 @@ function courses(){
   });
   Object.keys(cat).forEach(add);
   (D.groups||[]).forEach(function(g){(g.files||[]).forEach(add)});
-  var out=cs.map(function(c){return {name:c.name,files:[]}}),rest=[];
+  var out=cs.map(function(c){return {name:CNAMES[c.key]||c.name,files:[]}}),rest=[];
   order.forEach(function(f){
     var best=-1,len=0;
     cs.forEach(function(c,i){if(c.key&&f.indexOf(c.key+'-')===0&&c.key.length>len){best=i;len=c.key.length}});
     var i=best>=0?best:owner[f];
     if(i==null)rest.push(f);else out[i].files.push(f);
   });
-  if(rest.length)out.push({name:'ملفات أخرى',files:rest});
+  if(rest.length)out.push({name:'Other',files:rest});
   return out.map(function(c){
     var by={},titles=[];
     c.files.forEach(function(f){
       var m=/-(games|kanz|worksheet)\.html$/.exec(f);
-      var t=m?TYPES[m[1]]:(legacy[f]||'مواد');
+      var t=m?TYPES[m[1]]:'Other';
       if(!by[t]){by[t]=[];titles.push(t)}by[t].push(f);
     });
     titles.sort(function(x,y){var i=ORDER.indexOf(x),j=ORDER.indexOf(y);return (i<0?9:i)-(j<0?9:j)});
-    return {name:c.name,secs:titles.map(function(t){return {title:t,files:by[t]}}),n:c.files.length};
+    return {name:c.name,secs:titles.map(function(t){return {title:t,files:by[t].sort(nat)}}),n:c.files.length};
   }).filter(function(c){return c.n})
 }
-function sg(){return (D.groups||[])[0]}
 function go(h){location.hash=h}
-
-/* الشاشة الرئيسية: أسماء الكورسات فقط */
-function home(){
-  var cs=courses(),g=sg();
-  var h='<h1>لوحة المعلمة</h1>';
-  h+='<div class="home">';
-  h+='<div class="pane"><h2>📚 الكورسات</h2><table><tbody>';
-  if(!cs.length)h+='<tr><td class="empty">لا توجد كورسات</td></tr>';
-  cs.forEach(function(c,i){
-    h+='<tr class="go" onclick="go(\'c'+i+'\')"><td class="r"><span class="name">📘 '+esc(c.name)+'</span><span class="types">'+c.secs.map(function(x){return esc(x.title)+' '+x.files.length}).join(' · ')+'</span></td><td><span class="cnt">'+c.n+'</span></td><td class="ar">‹</td></tr>';
-  });
-  app.innerHTML=h+'</tbody></table></div></div>';
-}
-
-/* صفحة الكورس: جدول واحد، أقسامه (كنز، ألعاب، أوراق عمل) أشرطة ملوّنة، وأعمدة: المادة | المعلمة | الطلاب */
-function trio(k,f){
-  var u=fl(f,k);
-  return '<div class="acts">'+bCp(u,'نسخ')+bOp(u)+bDl(f)+'</div>';
-}
-function courseView(i){
-  var c=courses()[i];if(!c){home();return}
-  var g=sg();
-  var h='<button class="back" onclick="go(\'\')">› رجوع</button><h1>📘 '+esc(c.name)+'</h1>'
-   +'<div class="wrapt course"><table class="ct"><colgroup><col style="width:34%"><col style="width:33%"><col style="width:33%"></colgroup>'
-   +'<thead><tr><th>المادة</th><th class="th-t">👩‍🏫 رابط المعلمة</th><th class="th-s">🎓 رابط الطلاب</th></tr></thead><tbody>';
+function show(i){
+  var cs=courses(),c=cs[i]||cs[0],g=(D.groups||[])[0];
+  if(!c){app.innerHTML='<div class="card">لا توجد كورسات</div>';return}
+  i=cs.indexOf(c);
+  tabsEl.innerHTML=cs.map(function(x,j){return '<button class="tab'+(j===i?' on':'')+'" onclick="go(\'c'+j+'\')">'+esc(x.name)+'<span class="n">'+x.n+'</span></button>'}).join('');
+  var h='<div class="cname">'+esc(c.name)+'</div><div class="wrapt"><table><colgroup><col style="width:40%"><col style="width:30%"><col style="width:30%"></colgroup><thead><tr><th>الملف</th><th class="t">رابط المعلمة</th><th class="s">رابط الطلاب</th></tr></thead><tbody>';
   c.secs.forEach(function(sc){
-    h+='<tr class="sec"><td colspan="3">'+esc(sc.title)+' <span class="cnt">'+sc.files.length+'</span></td></tr>';
+    h+='<tr class="sec"><td colspan="3">'+esc(sc.title)+'<span class="cnt">'+sc.files.length+'</span></td></tr>';
     sc.files.forEach(function(f){
-      h+='<tr><td class="r"><span class="name">'+esc(cat[f]||f)+'</span><span class="fn">'+esc(f)+'</span></td>'
-        +'<td class="ct-t">'+trio(D.teacher,f)+'</td><td class="ct-s">'+(g?trio(g.code,f):'—')+'</td></tr>';
+      h+='<tr><td class="f">'+esc(f)+'</td><td>'+trio(D.teacher,f)+'</td><td class="s">'+(g?trio(g.code,f):'—')+'</td></tr>';
     });
   });
   app.innerHTML=h+'</tbody></table></div>';
 }
-
 function route(){
-  var h=decodeURIComponent(location.hash.slice(1));
-  if(h.charAt(0)==='c'&&/^c\d+$/.test(h))courseView(parseInt(h.slice(1),10));
-  else home();
-  window.scrollTo(0,0);
+  var h=decodeURIComponent(location.hash.slice(1)),i=0;
+  if(/^c\d+$/.test(h))i=parseInt(h.slice(1),10);
+  show(i);
 }
 window.addEventListener('hashchange',route);
 fetch('groups_codes.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(c){
   D=c;cat=c.catalog||{};base=c.base||location.href.replace(/[^\/]*$/,'');
-  if(K!==c.teacher){app.innerHTML='<div class="card">هذه الصفحة خاصة بالمعلمة.</div>';return}
+  if(K!==c.teacher){tabsEl.style.display='none';app.innerHTML='<div class="card">هذه الصفحة خاصة بالمعلمة.</div>';return}
   route();
 }).catch(function(){app.innerHTML='<div class="card">تعذّر التحميل، حاول مرة أخرى</div>'});
 </script>
