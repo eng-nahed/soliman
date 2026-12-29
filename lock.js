@@ -7,11 +7,11 @@
   document.head.appendChild(fst);
   var root = location.pathname.replace(/[^\/]*$/, '');
   var file = decodeURIComponent(location.pathname.split('/').pop() || '');
-  if (file === 'group.html') return; /* صفحة المجموعة تحمّل الخط فقط ولا تُقفل */
+  var isGroup = file === 'group.html'; /* صفحة المجموعة لا تُخفى ولا تُقفل بقائمة الملفات، ويُفحص فيها تاريخ الرابط فقط */
   var st = document.createElement('style');
   st.id = 'lk-hide';
   st.textContent = 'body>*:not(#lk-box){visibility:hidden!important}';
-  document.head.appendChild(st);
+  if (!isGroup) document.head.appendChild(st);
 
   var LOCK_SVG = '<svg viewBox="-14 -8 148 128" width="165" height="143" aria-hidden="true"><path d="M60 106C22 77 8 54 8 37 8 21 20 10 35 10c10 0 20 6 25 15 5-9 15-15 25-15 15 0 27 11 27 27 0 17-14 40-52 69z" fill="#ff2d46" stroke="#ffd600" stroke-width="4" stroke-linejoin="round"/><path d="M28 34c0-8 6-13 13-13" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".75"/><path d="M118 6l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#ffd600"/><path d="M-4 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#05abff"/></svg>';
 
@@ -31,10 +31,181 @@
   var ENDED_T = 'هذا الرابط انتهت مدته';
   var ENDED_X = 'لمزيد من المعلومات تواصل مع المعلمة ناهد.';
 
-  var k = new URLSearchParams(location.search).get('k') || '';
+  /* بعض الكنوز تحذف الكود من شريط العنوان عند الفتح: نأخذه من الرابط الأصلي ونعيده حتى يعمل تحديث الصفحة */
+  var qs = location.search;
+  if (!new URLSearchParams(qs).get('k')) {
+    try {
+      var first = new URL(performance.getEntriesByType('navigation')[0].name);
+      if (first.pathname === location.pathname && first.searchParams.get('k')) {
+        qs = first.search;
+        history.replaceState(history.state, '', location.pathname + qs + location.hash);
+      }
+    } catch (e) {}
+  }
+  var k = new URLSearchParams(qs).get('k') || '';
+  if (k) {
+    var hrs = history.replaceState;
+    history.replaceState = function (s, t, u) {
+      try {
+        var n = new URL(u, location.href);
+        if (u && n.pathname === location.pathname && !n.searchParams.get('k')) { n.searchParams.set('k', k); u = n.href; }
+      } catch (e) {}
+      return hrs.call(history, s, t, u);
+    };
+  }
 
+  var L = null, now = Date.now();
   var ledger = fetch(root + 'groups_codes.json?t=' + Date.now(), { cache: 'no-store' })
-    .then(function (r) { return r.json(); });
+    .then(function (r) {
+      var d = Date.parse(r.headers.get('date') || ''); /* تاريخ الموقع لا تاريخ جهاز الطالب */
+      if (d) now = d;
+      return r.json();
+    }).then(function (c) { L = c; return c; });
+
+  /* ===== مدة الرابط (2026-12-29): عند نسخ رابط طلاب تُفتح للمعلمة نافذة تختار منها المدة أو تاريخ الانتهاء (?x= تاريخ الانتهاء + رمز تحقق).
+     يعمل تلقائياً لكل زر نسخ في لوحة المعلمة وداخل أي كنز/لعبة/ورقة عمل فيها lock.js. رابط المعلمة بلا مدة.
+     المدة المقترحة أول مرة 30 يوماً ("link_days" في الدفتر)، ثم آخر اختيار لها. والروابط القديمة بلا تاريخ تعمل حتى OLD_UNTIL (أو "old_links_until" في الدفتر). ===== */
+  var DAYS = 30, OLD_UNTIL = '2027-01-31';
+  var x = new URLSearchParams(qs).get('x') || '';
+  function sig(p, code) {
+    var h = 2166136261, t = 'nahed|' + p + '|' + code;
+    for (var i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return ('0000' + (h >>> 0).toString(36)).slice(-4);
+  }
+  function endDate(days) { var d = new Date(now); d.setDate(d.getDate() + (days || Number(L.link_days) || DAYS)); d.setHours(23, 59, 59, 0); return d; }
+  function alive() {
+    if (!x) return now <= new Date((L.old_links_until || OLD_UNTIL) + 'T23:59:59').getTime();
+    var p = x.slice(0, -4);
+    return x.slice(-4) === sig(p, k) && now <= parseInt(p, 36) * 1000;
+  }
+  function isTeacher() { return !!L && k === L.teacher; }
+  function isStudentCode(c) { return (L.groups || []).some(function (g) { return g.code === c; }); }
+  /* يضع التاريخ في كل رابط طلاب داخل النص: عند المعلمة تاريخ جديد، وعند الطالب تاريخ رابطه نفسه */
+  function stamp(text, end) {
+    var out = { text: text, end: null };
+    if (!L || typeof text !== 'string') return out;
+    out.text = text.replace(/https?:\/\/[^\s"'<>]+/g, function (u) {
+      if (u.indexOf(location.origin + root) !== 0 && !(L.base && u.indexOf(L.base) === 0)) return u;
+      var m = /[?&]k=([^&#]*)/.exec(u), c = m && decodeURIComponent(m[1]);
+      if (!c || !isStudentCode(c)) return u;
+      var v = c === k ? x : '';
+      if (isTeacher()) { out.end = end || endDate(); var p = Math.floor(out.end.getTime() / 1000).toString(36); v = p + sig(p, c); }
+      if (!v) return u;
+      u = u.replace(/&x=[^&#]*/, '');
+      var i = u.indexOf('#');
+      return i < 0 ? u + '&x=' + v : u.slice(0, i) + '&x=' + v + u.slice(i);
+    });
+    return out;
+  }
+  var FOREVER = new Date(2099, 11, 31, 23, 59, 59);
+  function until(end) {
+    return end.getFullYear() >= 2099 ? 'الرابط يعمل دائماً' : 'الرابط يعمل حتى ' + end.getDate() + '/' + (end.getMonth() + 1) + '/' + end.getFullYear();
+  }
+  /* نافذة اختيار المدة (للمعلمة فقط)، معزولة عن تصميم الصفحة */
+  function ask(done) {
+    var old = document.getElementById('lk-ask'); if (old) old.remove();
+    var host = document.createElement('div');
+    host.id = 'lk-ask'; host.setAttribute('translate', 'no');
+    host.style.cssText = 'position:fixed;inset:0;z-index:100000;visibility:visible';
+    var r = host.attachShadow({ mode: 'open' });
+    r.innerHTML = '<style>*{box-sizing:border-box}' +
+      '.bg{position:absolute;inset:0;background:rgba(5,63,173,.55);display:flex;align-items:center;justify-content:center;padding:14px;direction:rtl;font-family:"Baloo Bhaijaan 2",Tahoma,sans-serif;color:#053fad}' +
+      '.w{background:#fff6e2;border:3px solid #ffd600;border-radius:24px;padding:20px 22px;width:100%;max-width:480px;max-height:100%;overflow:auto;text-align:center}' +
+      'h2{margin:0 0 14px;font-size:24px;font-weight:800}' +
+      '.g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}' +
+      'button{font:800 18px "Baloo Bhaijaan 2",Tahoma,sans-serif;color:#fff;background:#05abff;border:2px solid #ffd600;border-radius:14px;padding:6px 8px;cursor:pointer}' +
+      'button.on{background:#ff7e1c}' +
+      'label{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:16px 0 12px;font-size:18px;font-weight:800}' +
+      'input{font:800 18px "Baloo Bhaijaan 2",Tahoma,sans-serif;color:#053fad;background:#fff;border:2px solid #ffd600;border-radius:12px;padding:4px 12px;direction:ltr}' +
+      'input.on{border-color:#ff7e1c}' +
+      '.u{font-size:20px;font-weight:800;margin:0 0 14px;min-height:30px}' +
+      '.a{display:grid;grid-template-columns:1fr 1fr;gap:10px}.a .ok{background:#18a957}</style>' +
+      '<div class="bg"><div class="w" role="dialog" aria-modal="true" aria-label="مدة الرابط"><h2>كم مدة الرابط؟</h2><div class="g">' +
+      [['7', 'أسبوع'], ['14', 'أسبوعان'], ['30', 'شهر'], ['60', 'شهران'], ['90', '3 أشهر'], ['0', 'مفتوح دائماً']].map(function (o) {
+        return '<button type="button" data-d="' + o[0] + '">' + o[1] + '</button>';
+      }).join('') +
+      '</div><label>أو حددي تاريخ الانتهاء <input type="date"></label><div class="u"></div>' +
+      '<div class="a"><button type="button" class="ok">نسخ الرابط</button><button type="button" class="no">إلغاء</button></div></div></div>';
+    var inp = r.querySelector('input'), u = r.querySelector('.u'), okb = r.querySelector('.ok'), end = null, pick = null;
+    var btns = [].slice.call(r.querySelectorAll('[data-d]'));
+    function iso(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+    function draw() {
+      btns.forEach(function (b) { b.className = b.getAttribute('data-d') === pick ? 'on' : ''; });
+      inp.className = pick === null ? 'on' : '';
+      okb.disabled = !end; okb.style.opacity = end ? 1 : .5;
+      u.textContent = end ? until(end) : 'هذا التاريخ مضى، اختاري تاريخاً قادماً';
+    }
+    function days(d) { pick = d; end = d === '0' ? FOREVER : endDate(+d); inp.value = d === '0' ? '' : iso(end); draw(); }
+    btns.forEach(function (b) { b.onclick = function () { days(b.getAttribute('data-d')); }; });
+    inp.min = iso(new Date(now)); inp.max = '2098-12-31';
+    inp.onclick = function () { try { inp.showPicker(); } catch (e) {} };
+    inp.oninput = function () {
+      var d = inp.value ? new Date(inp.value + 'T23:59:59') : null;
+      pick = null; end = d && d.getTime() >= now && d.getFullYear() < 2099 ? d : null; draw();
+    };
+    function close() { host.remove(); }
+    okb.onclick = function () {
+      if (!end) return;
+      try { if (pick !== null && pick !== '0') localStorage.setItem('lk-days', pick); } catch (e) {}
+      close(); done(end);
+    };
+    r.querySelector('.no').onclick = close;
+    r.querySelector('.bg').onclick = function (e) { if (e.target === this) close(); };
+    host.addEventListener('keydown', function (e) { e.stopPropagation(); if (e.key === 'Escape') close(); });
+    document.body.appendChild(host);
+    var last = null; try { last = localStorage.getItem('lk-days'); } catch (e) {}
+    days(btns.some(function (b) { return b.getAttribute('data-d') === last; }) ? last : String(Number(L.link_days) || DAYS));
+    okb.focus();
+  }
+  function note(end) {
+    if (!end) return;
+    var o = document.getElementById('lk-note'); if (o) o.remove();
+    var d = document.createElement('div');
+    d.id = 'lk-note'; d.setAttribute('translate', 'no'); d.dir = 'rtl';
+    d.style.cssText = 'position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:99998;background:#076fec;color:#fff;border:2px solid #ffd600;border-radius:14px;padding:6px 20px;font:800 18px "Baloo Bhaijaan 2",Tahoma,sans-serif;white-space:nowrap;pointer-events:none';
+    d.textContent = 'نُسخ ✔ ' + until(end);
+    document.body.appendChild(d);
+    setTimeout(function () { d.remove(); }, 3000);
+  }
+  var cb = navigator.clipboard, wt = cb && cb.writeText, raw = false;
+  function put(t) { /* نسخ فعلي */
+    function byHand() {
+      var a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;top:0;opacity:0';
+      document.body.appendChild(a); a.select(); raw = true;
+      try { document.execCommand('copy'); } catch (e) {}
+      raw = false; a.remove();
+    }
+    return wt ? wt.call(cb, t).catch(byHand) : Promise.resolve(byHand());
+  }
+  function askAndCopy(t) { /* عند «إلغاء» لا يُنسخ شيء */
+    return new Promise(function (res) {
+      ask(function (end) { put(stamp(t, end).text).then(function () { note(end); res(); }); });
+    });
+  }
+  try {
+    if (wt) cb.writeText = function (t) {
+      var r = stamp(t);
+      return r.end ? askAndCopy(t) : wt.call(cb, r.text);
+    };
+  } catch (e) {}
+  document.addEventListener('copy', function (e) {
+    if (raw) return;
+    var a = document.activeElement, t = '';
+    if (a && /^(TEXTAREA|INPUT)$/.test(a.tagName)) { try { t = a.value.slice(a.selectionStart, a.selectionEnd); } catch (_) {} }
+    t = t || String(getSelection());
+    var r = stamp(t);
+    if (r.end) { e.preventDefault(); askAndCopy(t); return; }
+    if (r.text === t || !e.clipboardData) return;
+    e.clipboardData.setData('text/plain', r.text); e.preventDefault();
+  });
+  ['pointerdown', 'contextmenu', 'click'].forEach(function (ev) {
+    document.addEventListener(ev, function (e) {
+      var a = e.target && e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var r = stamp(a.href);
+      if (r.text !== a.href) a.href = r.text;
+    }, true);
+  });
 
   /* إرسال النتائج إلى نماذج Google (المجموعة تُحسب تلقائياً من الرابط: «معلمة» لرابط المعلمة).
      الاستعمال داخل أي ملف: lockSend('games', {name, game, lesson, result}) أو
@@ -65,12 +236,13 @@
 
   ledger
     .then(function (c) {
-      var ok = k && (k === c.teacher || (c.groups || []).some(function (g) {
+      if (isGroup) { if (k && isStudentCode(k) && !alive()) show(ENDED_T, ENDED_X); return; }
+      var ok = k && (k === c.teacher || ((c.groups || []).some(function (g) {
         return g.code === k && (g.files || []).indexOf(file) > -1;
-      }));
+      }) && alive()));
       if (ok) { var h = document.getElementById('lk-hide'); if (h) h.remove(); }
       else if (!k) show('هذه المادة تحتاج رابطك الخاص', 'اطلب رابطك من المعلمة ناهد.');
       else show(ENDED_T, ENDED_X);
     })
-    .catch(function () { show('تعذّر الفتح', 'تأكد من الإنترنت وأعد المحاولة بعد قليل.'); });
+    .catch(function () { if (isGroup) return; show('تعذّر الفتح', 'تأكد من الإنترنت وأعد المحاولة بعد قليل.'); });
 })();
