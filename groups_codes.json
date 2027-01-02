@@ -18,7 +18,9 @@
   "vida-table11-games.html": "https://eng-nahed.github.io/soliman/vida-table11-games.html?k=13579",
   "vida-plus1-games.html": "https://eng-nahed.github.io/soliman/vida-plus1-games.html?k=13579",
   "grade3science-fossils-book.html": "https://eng-nahed.github.io/soliman/grade3science-fossils-book.html?k=13579",
-  "grade3science-fossils-games.html": "https://eng-nahed.github.io/soliman/grade3science-fossils-games.html?k=13579"
+  "grade3science-fossils-games.html": "https://eng-nahed.github.io/soliman/grade3science-fossils-games.html?k=13579",
+  "addition-tasis-book.html": "https://eng-nahed.github.io/soliman/addition-tasis-book.html?k=13579",
+  "division-long-book.html": "https://eng-nahed.github.io/soliman/division-long-book.html?k=13579"
  },
  "catalog": {
   "mental-add-games.html": "الجمع الذهني",
@@ -37,7 +39,9 @@
   "multiplication-table8-games.html": "ألعاب جدول ضرب 8",
   "multiplication-table9-games.html": "ألعاب جدول ضرب 9",
   "grade3science-fossils-book.html": "الأحافير – Fosil Oluşumu (العلوم)",
-  "grade3science-fossils-games.html": "ألعاب الأحافير – الصف الثالث (العلوم)"
+  "grade3science-fossils-games.html": "ألعاب الأحافير – الصف الثالث (العلوم)",
+  "addition-tasis-book.html": "كتاب التأسيس – الجمع والطرح حتى 20",
+  "division-long-book.html": "كتاب القسمة الطويلة"
  },
  "courses": [
   {
@@ -63,10 +67,17 @@
      "files": [
       "addition-add-kanz.html"
      ]
+    },
+    {
+     "title": "كتاب",
+     "files": [
+      "addition-tasis-book.html"
+     ]
     }
    ],
    "files": [
-    "addition-add-kanz.html"
+    "addition-add-kanz.html",
+    "addition-tasis-book.html"
    ],
    "key": "addition"
   },
@@ -158,6 +169,21 @@
     "grade3science-fossils-games.html"
    ],
    "key": "grade3science"
+  },
+  {
+   "name": "كورس القسمة",
+   "sections": [
+    {
+     "title": "كتاب",
+     "files": [
+      "division-long-book.html"
+     ]
+    }
+   ],
+   "files": [
+    "division-long-book.html"
+   ],
+   "key": "division"
   }
  ],
  "groups": [
@@ -182,7 +208,9 @@
     "vida-table11-games.html",
     "vida-plus1-games.html",
     "grade3science-fossils-book.html",
-    "grade3science-fossils-games.html"
+    "grade3science-fossils-games.html",
+    "addition-tasis-book.html",
+    "division-long-book.html"
    ],
    "new": [
     "multiplication-table2to5-worksheet.html",
@@ -196,7 +224,9 @@
     "multiplication-table8-games.html",
     "multiplication-table9-games.html",
     "grade3science-fossils-book.html",
-    "grade3science-fossils-games.html"
+    "grade3science-fossils-games.html",
+    "addition-tasis-book.html",
+    "division-long-book.html"
    ],
    "langs": [
     "tr",
